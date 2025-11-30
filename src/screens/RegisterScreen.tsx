@@ -1,6 +1,13 @@
 import React from 'react'
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
 
+// Interfaz para formulario de registro
+interface FormRegister{
+    email: string;
+    password: string;
+}
+
+
 export const RegisterScreen = () => {
   return (
     <View>
