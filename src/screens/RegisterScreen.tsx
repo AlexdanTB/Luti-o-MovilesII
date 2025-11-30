@@ -1,10 +1,25 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { Text, TextInput, TouchableOpacity, View } from 'react-native'
 
 export const RegisterScreen = () => {
   return (
     <View>
-        <Text>RegisterScreen</Text>
+        <Text>Registrate</Text>
+        <View>
+            <Text>Correo electrónico</Text>
+            <TextInput
+            placeholder='Ingresa tu correo electrónico'/>
+        </View>
+        <View>
+            <Text>Contraseña</Text>
+            <TextInput
+            placeholder='Ingresa tu contraseña'/>
+        </View>
+        <TouchableOpacity>
+            <Text>Registrar</Text>
+        </TouchableOpacity>
+        <Text>¿Ya tienes una cuenta? Inicia sesión</Text>
+        
     </View>
   )
 }
