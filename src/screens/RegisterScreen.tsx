@@ -1,6 +1,8 @@
 import { CommonActions, useNavigation } from '@react-navigation/native';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
 import React, { useState } from 'react'
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { auth } from '../configs/firebaseConfig';
 
 // Interfaz para formulario de registro
 interface FormRegister{
@@ -25,16 +27,23 @@ const handleInputChange = (key: string, value: string): void=>{
 }
 
 //Hook registrar/validar usuario
-const handleRegister = ()=>{
+const handleRegister = async ()=>{
     if(formRegister.email === "" || formRegister.password === ""){
         console.log("Completar campos");
-        
-    }else{
+        return;  
+    }
+    try{
+        const response = await createUserWithEmailAndPassword(auth, formRegister.email, formRegister.password)
+        console.log(response)
+        //console.log("Registro Exitoso");
         setformRegister({
             email:"",
             password:""
         })
-        console.log("Registro Exitoso");
+
+    }catch(error){
+        console.log(error);
+        
     }
 }
 
