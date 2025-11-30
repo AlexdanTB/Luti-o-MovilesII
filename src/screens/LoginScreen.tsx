@@ -1,6 +1,8 @@
+import { signInWithEmailAndPassword } from '@firebase/auth';
 import { CommonActions, useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react'
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { auth } from '../configs/firebaseConfig';
 
 // Interfaz para formulario de Login
 interface FormLogin{
@@ -24,11 +26,24 @@ const handleInputChange = (key: string, value: string): void=>{
 }
 
 //Hook para registrar/validar login
-const handleRegister = (): void=>{
+const handleRegister = async ()=>{
     if(formLogin.email === "" || formLogin.password === ""){
         console.log("Completa los campos");
-    }else{
-        console.log("Login exitoso");
+        return;
+    }
+    try{
+        const response = await signInWithEmailAndPassword(auth, formLogin.email, formLogin.password);
+        console.log(response);
+        setformLogin({
+            email:"",
+            password:""
+        })
+        console.log("Ingreso exitoso");
+        
+    }catch(error){
+        console.log(error);
+        console.log("Error en el inicio de sesión");
+        
         
     }
 }

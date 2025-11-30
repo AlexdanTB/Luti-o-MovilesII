@@ -15,4 +15,4 @@ const firebaseConfig = {
 // Initialize Firebase
 const firebase = initializeApp(firebaseConfig);
 export const auth = initializeAuth(firebase, {
-  persistence: getReactNativePersistence(ReactNativeAsyncStorage);
+  persistence: getReactNativePersistence(ReactNativeAsyncStorage)});
