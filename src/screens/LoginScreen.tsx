@@ -1,3 +1,4 @@
+import { CommonActions, useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react'
 import { Text, TextInput, TouchableOpacity, View } from 'react-native'
 
@@ -8,6 +9,8 @@ interface FormLogin{
 }
 
 export const LoginScreen = () => {
+
+const navigation = useNavigation();
 
 //UseState para formulario Login
 const [formLogin, setformLogin] = useState<FormLogin>({
@@ -48,7 +51,7 @@ const handleRegister = (): void=>{
               <TouchableOpacity onPress={handleRegister}>
                   <Text>Registrar</Text>
               </TouchableOpacity>
-              <Text>¿No tienes una cuenta? Registrate ahora</Text> 
+              <Text onPress={()=> navigation.dispatch(CommonActions.navigate({name: 'Register'}))}>¿No tienes una cuenta? Registrate ahora</Text> 
     </View>
     
   )
