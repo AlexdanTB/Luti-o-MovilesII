@@ -1,10 +1,24 @@
 import React from 'react'
-import { Text, View } from 'react-native'
+import { Text, TextInput, TouchableOpacity, View } from 'react-native'
 
 export const LoginScreen = () => {
   return (
     <View>
-      <Text>LoginScreen</Text>  
+      <Text>Iniciar Sesión</Text>
+              <View>
+                  <Text>Correo electrónico</Text>
+                  <TextInput
+                  placeholder='Ingresa tu correo electrónico'/>
+              </View>
+              <View>
+                  <Text>Contraseña</Text>
+                  <TextInput
+                  placeholder='Ingresa tu contraseña'/>
+              </View>
+              <TouchableOpacity>
+                  <Text>Registrar</Text>
+              </TouchableOpacity>
+              <Text>¿No tienes una cuenta? Registrate ahora</Text> 
     </View>
     
   )
