@@ -43,5 +43,9 @@ export const styles = StyleSheet.create({
         width:"90%",
         resizeMode:"center",
         marginEnd:20
+    },
+    luti0:{
+        height:"60%",
+        resizeMode:"center"
     }
 });
