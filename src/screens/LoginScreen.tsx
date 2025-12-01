@@ -1,8 +1,9 @@
 import { signInWithEmailAndPassword } from '@firebase/auth';
 import { CommonActions, useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react'
-import { Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { ImageBackground, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { auth } from '../configs/firebaseConfig';
+import { styles } from '../theme/appStyle';
 
 // Interfaz para formulario de Login
 interface FormLogin{
@@ -49,22 +50,29 @@ const handleRegister = async ()=>{
 }
 
   return (
-    <View>
-      <Text>Iniciar Sesión</Text>
+    <View style={styles.container}>
+      <Text style={styles.titles}>Iniciar Sesión</Text>
               <View>
-                  <Text>Correo electrónico</Text>
+                  <Text style={styles.subt}>Correo electrónico</Text>
                   <TextInput
                   placeholder='Ingresa tu correo electrónico'
-                  onChangeText={(value)=>handleInputChange("email", value)}/>
+                  onChangeText={(value)=>handleInputChange("email", value)}
+                  value={formLogin.email}/>
               </View>
               <View>
-                  <Text>Contraseña</Text>
+                  <Text style={styles.subt}>Contraseña</Text>
                   <TextInput
                   placeholder='Ingresa tu contraseña'
-                  onChangeText={(value)=>handleInputChange("password", value)}/>
+                  onChangeText={(value)=>handleInputChange("password", value)}
+                  value={formLogin.password}/>
               </View>
-              <TouchableOpacity onPress={handleRegister}>
-                  <Text>Registrar</Text>
+              <TouchableOpacity style={styles.btnp}
+              onPress={handleRegister}>
+                <ImageBackground style={styles.bi}
+                source={require('../../assets/ui/btn0.png')}
+                imageStyle={styles.btnimg}>
+                    <Text>Iniciar</Text>
+                </ImageBackground>                  
               </TouchableOpacity>
               <Text onPress={()=> navigation.dispatch(CommonActions.navigate({name: 'Register'}))}>¿No tienes una cuenta? Registrate ahora</Text> 
     </View>
