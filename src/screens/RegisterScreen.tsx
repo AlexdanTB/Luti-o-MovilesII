@@ -1,7 +1,7 @@
 import { CommonActions, useNavigation } from '@react-navigation/native';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import React, { useState } from 'react'
-import { ImageBackground, Text, TextInput, View } from 'react-native'
+import { Image, ImageBackground, Text, TextInput, View } from 'react-native'
 import { auth } from '../configs/firebaseConfig';
 import { GameButton } from '../components/GameButton';
 import { styles } from '../theme/appStyle';
@@ -53,6 +53,10 @@ export const RegisterScreen = () => {
         <ImageBackground style={{ flex: 1 }}
             source={require('../../assets/ui/bg1.png')}>
             <View style={styles.container}>
+
+                <Image style={styles.logo}
+                    source={require('../../assets/ui/logo.png')} />
+
                 <Text style={styles.titles}>Registrate</Text>
                 <View style={styles.vw2}>
                     <Text style={styles.subt}>Correo electrónico</Text>

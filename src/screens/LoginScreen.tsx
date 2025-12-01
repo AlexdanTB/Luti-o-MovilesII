@@ -1,7 +1,7 @@
 import { signInWithEmailAndPassword } from '@firebase/auth';
 import { CommonActions, useNavigation } from '@react-navigation/native';
 import React, { useState } from 'react'
-import { ImageBackground, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Image, ImageBackground, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { auth } from '../configs/firebaseConfig';
 import { styles } from '../theme/appStyle';
 import { GameButton } from '../components/GameButton';
@@ -54,6 +54,11 @@ export const LoginScreen = () => {
         <ImageBackground style={{ flex: 1 }}
             source={require('../../assets/ui/bg1.png')}>
             <View style={styles.container}>
+
+                <Image style={styles.logo}
+                    source={require('../../assets/ui/logo.png')}/>
+
+
                 <Text style={styles.titles}>Iniciar Sesión</Text>
 
                 <View style={styles.vw2}>

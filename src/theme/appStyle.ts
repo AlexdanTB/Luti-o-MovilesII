@@ -38,5 +38,10 @@ export const styles = StyleSheet.create({
         borderColor: "#0b489eff",
         backgroundColor:"#ffffff2f",
         borderRadius:10
+    },
+    logo:{
+        width:"90%",
+        resizeMode:"center",
+        marginEnd:20
     }
 });
