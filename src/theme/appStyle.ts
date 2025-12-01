@@ -9,8 +9,12 @@ export const styles = StyleSheet.create({
         gap: 10
     },
     titles: {
-        fontSize: 20,
-        fontWeight: "bold"
+        color:"#fdfaecff",
+        fontSize: 25,
+        fontWeight: "bold",
+        textShadowColor:"#103462ff",
+        textShadowOffset:{width:1, height: 2},
+        textShadowRadius:5
     },
     subt: {
         textAlign: "center",
