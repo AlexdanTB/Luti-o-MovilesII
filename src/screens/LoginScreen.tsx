@@ -52,7 +52,7 @@ export const LoginScreen = () => {
 
     return (
         <ImageBackground style={{ flex: 1 }}
-            source={require('../../assets/ui/bg1.png')}>
+            source={require('../../assets/ui/bg0.png')}>
             <View style={styles.container}>
 
                 <Image style={styles.logo}
