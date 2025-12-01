@@ -9,28 +9,17 @@ export const styles = StyleSheet.create({
         gap: 10
     },
     titles: {
-        fontSize: 20,
-        fontWeight: "bold"
+        color:"#fdfaecff",
+        fontSize: 25,
+        fontWeight: "bold",
+        textShadowColor:"#103462ff",
+        textShadowOffset:{width:1, height: 2},
+        textShadowRadius:5
     },
     subt: {
         textAlign: "center",
         fontSize: 15,
         fontWeight: "bold"
-    },
-    btnp: {
-        width: 120,
-        height: 60,
-        borderRadius: 15,
-        overflow: 'hidden'
-    },
-    bi: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center'
-    },
-    btnimg: {
-        resizeMode: 'stretch',
-        borderRadius: 15
     },
     txtInput:{
         width:250,
@@ -49,5 +38,10 @@ export const styles = StyleSheet.create({
         borderColor: "#0b489eff",
         backgroundColor:"#ffffff2f",
         borderRadius:10
+    },
+    logo:{
+        width:"90%",
+        resizeMode:"center",
+        marginEnd:20
     }
 });
