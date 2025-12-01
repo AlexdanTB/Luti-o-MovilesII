@@ -17,21 +17,6 @@ export const styles = StyleSheet.create({
         fontSize: 15,
         fontWeight: "bold"
     },
-    btnp: {
-        width: 120,
-        height: 60,
-        borderRadius: 15,
-        overflow: 'hidden'
-    },
-    bi: {
-        flex: 1,
-        justifyContent: 'center',
-        alignItems: 'center'
-    },
-    btnimg: {
-        resizeMode: 'stretch',
-        borderRadius: 15
-    },
     txtInput:{
         width:250,
         backgroundColor:"#f5f5f5ff",
