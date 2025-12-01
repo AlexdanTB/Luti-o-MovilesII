@@ -4,6 +4,7 @@ import React, { useState } from 'react'
 import { ImageBackground, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { auth } from '../configs/firebaseConfig';
 import { styles } from '../theme/appStyle';
+import { GameButton } from '../components/GameButton';
 
 // Interfaz para formulario de Login
 interface FormLogin {
@@ -72,14 +73,8 @@ export const LoginScreen = () => {
                         value={formLogin.password} />
                 </View>
 
-                <TouchableOpacity style={styles.btnp}
-                    onPress={handleRegister}>
-                    <ImageBackground style={styles.bi}
-                        source={require('../../assets/ui/btn0.png')}
-                        imageStyle={styles.btnimg}>
-                        <Text>Iniciar</Text>
-                    </ImageBackground>
-                </TouchableOpacity>
+                <GameButton onPress={handleRegister}></GameButton>
+
                 <Text onPress={() => navigation.dispatch(CommonActions.navigate({ name: 'Register' }))}>¿No tienes una cuenta? Registrate ahora</Text>
             </View>
         </ImageBackground>
