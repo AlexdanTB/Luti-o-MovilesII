@@ -73,7 +73,7 @@ export const LoginScreen = () => {
                         value={formLogin.password} />
                 </View>
 
-                <GameButton onPress={handleRegister}></GameButton>
+                <GameButton onPress={handleRegister} txt="INICIAR"></GameButton>
 
                 <Text onPress={() => navigation.dispatch(CommonActions.navigate({ name: 'Register' }))}>¿No tienes una cuenta? Registrate ahora</Text>
             </View>

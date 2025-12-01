@@ -1,14 +1,20 @@
+import { useFonts } from 'expo-font'
 import React from 'react'
 import { ImageBackground, StyleSheet, Text, TouchableOpacity } from 'react-native'
 
-export const GameButton = ({onPress}: any) => {
+export const GameButton = ({onPress, txt}:any) => {
+
+const [loaded, error] = useFonts({
+    'MouseMemoirs': require('../../assets/fonts/MouseMemoirs-Regular.ttf'),
+});
+
     return (
         <TouchableOpacity style={styles.btnp}
         onPress={onPress}>
             <ImageBackground style={styles.bi}
                 source={require('../../assets/ui/btn0.png')}
                 imageStyle={styles.btnimg}>
-                <Text>Iniciar</Text>
+                <Text style={styles.txt}>{txt}</Text>
             </ImageBackground>
         </TouchableOpacity>
     )
@@ -28,5 +34,11 @@ const styles = StyleSheet.create({
     btnimg: {
         resizeMode: 'stretch',
         borderRadius: 15
+    },
+    txt:{
+        fontFamily:"MouseMemoirs",
+        fontSize:25,
+        textAlign:"center",
+        letterSpacing:1.5
     }
 });
