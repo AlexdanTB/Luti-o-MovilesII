@@ -78,7 +78,5 @@ export const LoginScreen = () => {
                 <Text onPress={() => navigation.dispatch(CommonActions.navigate({ name: 'Register' }))}>¿No tienes una cuenta? Registrate ahora</Text>
             </View>
         </ImageBackground>
-
-
     )
 }
