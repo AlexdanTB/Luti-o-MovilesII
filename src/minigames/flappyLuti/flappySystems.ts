@@ -4,7 +4,7 @@ import { createPipePair } from './pipeFactory';
 
 // 1. Sistema de Física (Estándar)
 const PhysicsSystem = (entities: any, { time }: any) => {
-  Matter.Engine.update(entities.physics.engine, time.delta);
+  Matter.Engine.update(entities.physics.engine, 1000/60);
   return entities;
 };
 
@@ -15,11 +15,11 @@ const TapToJumpSystem = (entities: any, { touches }: any) => {
 
   const bird = entities.bird.body;
   // Detectar toque en la pantalla
-  touches.filter((t: any) => t.type === 'start').forEach(() => {
+  touches.filter((t: any) => t.type === 'start').forEach((t: any) => {
     // Resetear velocidad Y antes de aplicar fuerza para un salto consistente
-     Matter.Body.setVelocity(bird, { x: 0, y: 0 });
+     Matter.Body.setVelocity(bird, { x: 0, y: -8 });
      // Aplicar fuerza hacia arriba
-     Matter.Body.applyForce(bird, bird.position, flappyConfig.JUMP_FORCE);
+     //Matter.Body.applyForce(bird, bird.position, flappyConfig.JUMP_FORCE);
   });
 
   return entities;
@@ -70,27 +70,37 @@ const ObstacleManagerSystem = (entities: any, { dispatch }: any) => {
 // 4. Sistema de Colisiones (Game Over y Puntos)
 const CollisionSystem = (entities: any, { dispatch }: any) => {
   const engine = entities.physics.engine;
+  if (entities.gameState.isGameOver) return entities;
   
   Matter.Events.on(engine, 'collisionStart', (event: Matter.IEventCollision<Matter.Engine>) => {
-     // Lógica simplificada: Si el pájaro choca con CUALQUIER cosa que no sea un sensor, Game Over.
-     const pairs = event.pairs;
-     for (let i = 0; i < pairs.length; i++) {
-       const { bodyA, bodyB } = pairs[i];
-       if(bodyA.label === 'bird' || bodyB.label === 'bird') {
-         const other = bodyA.label === 'bird' ? bodyB : bodyA;
-         
-         if(other.label === 'scoreSensor') {
-           // Pasó por el medio: Sumar punto
-           entities.gameState.score += 1;
-           // Opcional: Despachar evento para UI externa
-           // dispatch({ type: 'SCORE_UP' });
-         } else {
-           // Chocó con tubería o suelo: Game Over
-           entities.gameState.isGameOver = true;
-           dispatch({ type: 'GAME_OVER', score: entities.gameState.score });
-         }
-       }
-     }
+    // Usamos pares de colisión directamente del motor
+  const collisions = engine.pairs.list;
+
+  collisions.forEach((pair: any) => {
+    const { bodyA, bodyB } = pair;
+    const labels = [bodyA.label, bodyB.label];
+
+    // DETECTAR PUNTOS
+    if (labels.includes('bird') && labels.includes('scoreSensor')) {
+      // Para evitar que sume mil puntos al pasar por el sensor:
+      // Verificamos si este sensor ya fue "contado"
+      const sensor = bodyA.label === 'scoreSensor' ? bodyA : bodyB;
+      
+      if (!sensor.isUsed) {
+        sensor.isUsed = true; // Marcamos el sensor como usado
+        entities.gameState.score += 1;
+        dispatch({ type: 'SCORE_UP' }); // Avisamos a la pantalla
+      }
+    }
+
+    // DETECTAR MUERTE (Suelo o Tuberías)
+    if (labels.includes('bird') && (labels.includes('pipeTop') || labels.includes('pipeBottom') || labels.includes('floor'))) {
+      if (!entities.gameState.isGameOver) {
+        entities.gameState.isGameOver = true; // Bloqueamos futuros disparos
+        dispatch({ type: 'GAME_OVER', score: entities.gameState.score });
+      }
+    }
+  });
   });
   return entities;
 };
