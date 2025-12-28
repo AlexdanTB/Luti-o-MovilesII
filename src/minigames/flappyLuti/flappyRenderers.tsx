@@ -39,14 +39,14 @@ export const BirdRenderer = ({ body, size }: any) => {
   const rotation = body.velocity.y * 2; // Ajustar el multiplicador
 
   return (
-    <View
+    <Image source={require('../../../assets/game/lutif1.png')}
       style={{
         position: 'absolute',
         left: x,
         top: y,
         width: width,
         height: height,
-        backgroundColor: 'yellow', // Reemplazar con <Image> de Pou
+        // Reemplazar con <Image> de Pou
         borderRadius: 10,
         transform: [{ rotate: `${rotation}deg` }]
       }}
