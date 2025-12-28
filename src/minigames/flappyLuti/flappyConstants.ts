@@ -1,0 +1,21 @@
+import { Dimensions } from "react-native";
+
+const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window");
+
+const flappyConfig = {
+    SCREEN_WIDTH,
+    SCREEN_HEIGHT,
+    GRAVITY: { x: 0, y: 1.5 },
+    JUMP_FORCE: { x: 0, y: -20 },
+    PIPE_SPEED: -6,
+    PIPE_WIDTH: 80,
+    PIPE_GAP_SIZE: 220,
+    SPAWN_RATE_TICKS: 120,
+    BIRD_SIZE: { width: 50, height: 40 },
+}
+
+export const collisionCat = {
+  BIRD: 0x0001,
+  OBSTACLE: 0x0002,
+  SCORE_SENSOR: 0x0004,
+};
