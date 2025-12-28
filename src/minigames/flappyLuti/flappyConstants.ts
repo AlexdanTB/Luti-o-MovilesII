@@ -1,11 +1,11 @@
 import { Dimensions } from "react-native";
 
-const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get("window");
+const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT} = Dimensions.get("window");
 
-const flappyConfig = {
+export const flappyConfig = {
     SCREEN_WIDTH,
     SCREEN_HEIGHT,
-    GRAVITY: { x: 0, y: 1.5 },
+    GRAVITY: { x: 0, y: 1.5, scale: 0.001},
     JUMP_FORCE: { x: 0, y: -20 },
     PIPE_SPEED: -6,
     PIPE_WIDTH: 80,
