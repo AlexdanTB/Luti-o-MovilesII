@@ -24,8 +24,8 @@ const BoxRenderer = ({ body, size, color, imageSource }: any) => {
   );
 };
 
-export const PipeRenderer = (props: any) => <BoxRenderer {...props} color="green" />;
-export const FloorRenderer = (props: any) => <BoxRenderer {...props} color="brown" />;
+export const PipeRenderer = (props: any) => <BoxRenderer {...props} imageSource={require("../../../assets/game/pipe.png")}/>;
+export const FloorRenderer = (props: any) => <BoxRenderer {...props} imageSource={require("../../../assets/game/floor.png")}/>;
 
 // Renderizador del Pájaro (Puede rotar al caer)
 export const BirdRenderer = ({ body, size }: any) => {
@@ -46,7 +46,6 @@ export const BirdRenderer = ({ body, size }: any) => {
         top: y,
         width: width,
         height: height,
-        // Reemplazar con <Image> de Pou
         borderRadius: 10,
         transform: [{ rotate: `${rotation}deg` }]
       }}
