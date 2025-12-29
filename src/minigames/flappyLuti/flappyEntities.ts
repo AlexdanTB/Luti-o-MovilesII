@@ -7,10 +7,10 @@ export default () => {
   const world = engine.world;
   world.gravity = flappyConfig.GRAVITY;
 
-  const { SCREEN_WIDTH, SCREEN_HEIGHT, BIRD_SIZE } = flappyConfig;
+  const { SCREEN_WIDTH, SCREEN_HEIGHT, BIRD_SIZE, HITBOX_REDUCTION } = flappyConfig;
 
-  // El Pájaro/Pou
-  const birdBody = Matter.Bodies.rectangle(SCREEN_WIDTH / 4, SCREEN_HEIGHT / 2, BIRD_SIZE.width, BIRD_SIZE.height, {
+  // Luti
+  const birdBody = Matter.Bodies.rectangle(SCREEN_WIDTH / 4, SCREEN_HEIGHT / 2, BIRD_SIZE.width * HITBOX_REDUCTION, BIRD_SIZE.height * HITBOX_REDUCTION, {
     label: 'bird',
     collisionFilter: { category: collisionCat.BIRD },
   });

@@ -26,10 +26,12 @@ export const createPipePair = (xPosition: number) => {
   };
 
   // 1. Tubería Superior (El punto de origen en Matter es el centro del objeto)
+  const pipeHitboxWidth = flappyConfig.PIPE_WIDTH * 0.8;
+
   const topPipe = Matter.Bodies.rectangle(
     xPosition,
     topPipeHeight / 2, // Centro Y
-    PIPE_WIDTH,
+    pipeHitboxWidth,
     topPipeHeight,
     { ...obstacleOptions, label: 'pipeTop' }
   );

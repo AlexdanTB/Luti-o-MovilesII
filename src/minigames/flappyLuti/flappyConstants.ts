@@ -12,6 +12,7 @@ export const flappyConfig = {
     PIPE_GAP_SIZE: 220,
     SPAWN_RATE_TICKS: 120,
     BIRD_SIZE: { width: 50, height: 40 },
+    HITBOX_REDUCTION: 0.7
 }
 
 export const collisionCat = {
