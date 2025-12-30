@@ -33,10 +33,11 @@ export const styles = StyleSheet.create({
         elevation:10,
         shadowRadius:22
     },
-    vw2:{padding:12,
+    vw2:{
+        padding:12,
         borderWidth:0.5,
         borderColor: "#0b489eff",
-        backgroundColor:"#ffffff2f",
+        backgroundColor:"#ffffffdc",
         borderRadius:10
     },
     logo:{

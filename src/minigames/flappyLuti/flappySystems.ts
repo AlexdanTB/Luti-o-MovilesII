@@ -1,4 +1,4 @@
-import * as Matter from 'matter-js';
+import Matter from 'matter-js';
 import { flappyConfig } from './flappyConstants';
 import { createPipePair } from './pipeFactory';
 

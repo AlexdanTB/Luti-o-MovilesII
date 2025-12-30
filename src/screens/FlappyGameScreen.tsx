@@ -1,17 +1,27 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, Alert, ImageBackground } from 'react-native';
 import { GameEngine } from 'react-native-game-engine';
-import { CommonActions, useNavigation } from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 import { useUserStore } from '../store/useUserStore';
 import flappySystems from '../minigames/flappyLuti/flappySystems';
 import flappyEntities from '../minigames/flappyLuti/flappyEntities';
+import { GameOver } from '../components/GameOver';
 
 
 
 const FlappyScreen = () => {
   const navigation = useNavigation();
+  const [engine, setEngine] = useState<any>(null); // Referencia al motor
   const [running, setRunning] = useState(true);
   const [score, setScore] = useState(0);
+
+  // Función para reiniciar
+  const resetGame = () => {
+    setScore(0);
+    setRunning(true);
+    // Al llamar a entities() de nuevo, Matter.js crea un mundo limpio
+    engine.swap(flappyEntities());
+  };
 
   // Obtenemos la función para añadir monedas de nuestro store
   const addCoins = useUserStore((state) => state.addCoins);
@@ -33,6 +43,7 @@ const FlappyScreen = () => {
   return (
     <ImageBackground style={styles.container} source={require('../../assets/game/flbg0.png')}>
       <GameEngine
+      ref={(ref) => setEngine(ref)} // Guardamos la referencia del motor  
         systems={flappySystems}
         entities={flappyEntities()} // Importante llamar a la función para crear nuevas entidades
         running={running}
@@ -43,11 +54,10 @@ const FlappyScreen = () => {
         <Text style={styles.scoreText}>{score}</Text>
 
         {!running && (
-          <TouchableOpacity style={styles.fullScreenButton} onPress={() => navigation.goBack()}>
-            <View style={styles.gameOverContainer}>
-              <Text style={styles.gameOverText}>VOLVER</Text>
-            </View>
-          </TouchableOpacity>
+          <View style={styles.gml}>
+            <GameOver score={score} onPress={()=> resetGame()}/>
+          </View>
+          
         )}
       </GameEngine>
     </ImageBackground>
@@ -55,7 +65,7 @@ const FlappyScreen = () => {
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1},
+  container: { flex: 1 },
   gameContainer: { flex: 1 },
   scoreText: {
     position: 'absolute',
@@ -69,14 +79,12 @@ const styles = StyleSheet.create({
     textShadowRadius: 5,
     zIndex: 10,
   },
-  fullScreenButton: {
-    position: 'absolute',
-    top: 0, bottom: 0, left: 0, right: 0,
-    justifyContent: 'center', alignItems: 'center',
-    backgroundColor: 'rgba(107, 27, 110, 0.5)',
-  },
-  gameOverContainer: { padding: 20, backgroundColor: 'white', borderRadius: 10 },
-  gameOverText: { fontSize: 24, fontWeight: 'bold' }
+  gml: {
+    flex:1,
+    justifyContent: 'center', 
+    alignItems: 'center',
+    backgroundColor: 'rgba(10, 4, 31, 0.5)',
+  }
 });
 
 export default FlappyScreen;
