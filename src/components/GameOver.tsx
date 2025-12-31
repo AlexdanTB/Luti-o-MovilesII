@@ -48,7 +48,7 @@ const [loaded, error] = useFonts({
 const styles = StyleSheet.create({
     container:{
         padding:25,
-        borderWidth:1,
+        borderWidth:1.2,
         borderColor: "#65dbfcff",
         backgroundColor:"#ffffffdc",
         borderRadius:10,
@@ -76,7 +76,7 @@ const styles = StyleSheet.create({
         resizeMode:"stretch"
     },
     btn:{
-        height:62,
+        height:60,
         width:60
     },
     btni:{
