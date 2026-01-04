@@ -4,8 +4,13 @@ import { Image, ImageBackground, StyleSheet, Text, TouchableOpacity, View } from
 import Entypo from '@expo/vector-icons/Entypo';
 import { useNavigation } from '@react-navigation/native';
 
+interface Props{
+    onPress: ()=>void,
+    score: number,
+    bestScore: number
+}
 
-export const GameOver = ({onPress, score, bestScore}: any) => {
+export const GameOver = ({onPress, score, bestScore}: Props) => {
 
 const navigation = useNavigation();
 const [loaded, error] = useFonts({

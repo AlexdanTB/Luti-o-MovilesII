@@ -53,14 +53,14 @@ export const styles = StyleSheet.create({
         position:'absolute',
         left:25,
         top:25,
-        padding:8,
+        padding:7,
         borderWidth:1,
         borderColor: "#83f9ffff",
         backgroundColor:"#ffffffa7",
         borderRadius:20,
         flexDirection:"row",
         alignItems:"center",
-        gap:8
+        gap:7
     },
     coinnum:{
         fontFamily:"MouseMemoirs",
