@@ -48,5 +48,29 @@ export const styles = StyleSheet.create({
     luti0:{
         height:"60%",
         resizeMode:"center"
+    },
+    coinvw:{
+        position:'absolute',
+        left:25,
+        top:25,
+        padding:7,
+        borderWidth:1,
+        borderColor: "#83f9ffff",
+        backgroundColor:"#ffffffa7",
+        borderRadius:20,
+        flexDirection:"row",
+        alignItems:"center",
+        gap:7
+    },
+    coinnum:{
+        fontFamily:"MouseMemoirs",
+        fontSize:28,
+        letterSpacing:1.5,
+        color:"#1E2B3D",
+    },
+    coinimg:{
+        height:35,
+        width:35,
+        resizeMode:"contain"
     }
 });

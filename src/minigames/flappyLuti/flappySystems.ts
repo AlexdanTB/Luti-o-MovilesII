@@ -3,7 +3,7 @@ import { flappyConfig } from './flappyConstants';
 import { createPipePair } from './pipeFactory';
 
 // 1. Sistema de Física (Estándar)
-const PhysicsSystem = (entities: any, { time }: any) => {
+const PhysicsSystem = (entities: any) => {
   Matter.Engine.update(entities.physics.engine, 1000/60);
   return entities;
 };

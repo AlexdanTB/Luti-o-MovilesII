@@ -50,12 +50,12 @@ const FlappyScreen = () => {
         onEvent={onEvent}
         style={styles.gameContainer}
       >
-        {/* UI de React Native encima del juego */}
+        
         <Text style={styles.scoreText}>{score}</Text>
 
         {!running && (
           <View style={styles.gml}>
-            <GameOver score={score} onPress={()=> resetGame()}/>
+            <GameOver score={score} onPress={()=> resetGame()} bestScore={score}/>
           </View>
           
         )}

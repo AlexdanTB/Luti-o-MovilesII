@@ -4,8 +4,13 @@ import { Image, ImageBackground, StyleSheet, Text, TouchableOpacity, View } from
 import Entypo from '@expo/vector-icons/Entypo';
 import { useNavigation } from '@react-navigation/native';
 
+interface Props{
+    onPress: ()=>void,
+    score: number,
+    bestScore: number
+}
 
-export const GameOver = ({onPress, score, bestScore}: any) => {
+export const GameOver = ({onPress, score, bestScore}: Props) => {
 
 const navigation = useNavigation();
 const [loaded, error] = useFonts({
@@ -48,7 +53,7 @@ const [loaded, error] = useFonts({
 const styles = StyleSheet.create({
     container:{
         padding:25,
-        borderWidth:1,
+        borderWidth:1.2,
         borderColor: "#65dbfcff",
         backgroundColor:"#ffffffdc",
         borderRadius:10,
@@ -76,7 +81,7 @@ const styles = StyleSheet.create({
         resizeMode:"stretch"
     },
     btn:{
-        height:62,
+        height:60,
         width:60
     },
     btni:{

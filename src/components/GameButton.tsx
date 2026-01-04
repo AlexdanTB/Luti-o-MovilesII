@@ -2,7 +2,12 @@ import { useFonts } from 'expo-font'
 import React from 'react'
 import { ImageBackground, StyleSheet, Text, TouchableOpacity } from 'react-native'
 
-export const GameButton = ({onPress, txt}:any) => {
+interface Props{
+    onPress: ()=> void,
+    txt: string
+}
+
+export const GameButton = ({onPress, txt}: Props) => {
 
 const [loaded, error] = useFonts({
     'MouseMemoirs': require('../../assets/fonts/MouseMemoirs-Regular.ttf'),
