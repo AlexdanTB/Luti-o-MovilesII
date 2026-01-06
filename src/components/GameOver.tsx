@@ -3,6 +3,7 @@ import React from 'react'
 import { Image, ImageBackground, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import Entypo from '@expo/vector-icons/Entypo';
 import { useNavigation } from '@react-navigation/native';
+import { GameIconButton } from './GameIconButton';
 
 interface Props {
     onPress: () => void,
@@ -33,18 +34,8 @@ export const GameOver = ({ onPress, score, bestScore }: Props) => {
                 <Text style={styles.tit1}>+ {score}</Text>
             </View>
             <View style={styles.vwbtns}>
-                <TouchableOpacity style={styles.btn} onPress={onPress}>
-                    <ImageBackground style={styles.btni}
-                        source={require('../../assets/ui/btnc.png')}>
-                        <Entypo name="controller-play" size={35} color="black" />
-                    </ImageBackground>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.btn} onPress={() => navigation.goBack()}>
-                    <ImageBackground style={styles.btni}
-                        source={require('../../assets/ui/btnc.png')}>
-                        <Entypo name="home" size={35} color="black" />
-                    </ImageBackground>
-                </TouchableOpacity>
+                <GameIconButton icon="controller-play" onPress={onPress}/>
+                <GameIconButton icon="home" onPress={() => navigation.goBack()}/>
             </View>
         </View>
     )

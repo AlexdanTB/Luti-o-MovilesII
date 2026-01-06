@@ -5,14 +5,14 @@ import { useNavigation } from '@react-navigation/native';
 
 
 interface Props{
-    icon: "controller-play" | "home" | "cog" | "log-out";
-    onPress: ()=>void;
+    icon: "controller-play" | "home" | "cog" | "log-out",
+    onPress: ()=>void
 }
 
 export const GameIconButton = ({icon, onPress}: Props) => {
     const navigation = useNavigation();
   return (
-    <TouchableOpacity style={styles.btn}>
+    <TouchableOpacity style={styles.btn} onPress={onPress}>
         <ImageBackground style={styles.btni}
         source={require('../../assets/ui/btnc.png')}>
             <Entypo

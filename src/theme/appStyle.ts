@@ -1,3 +1,4 @@
+import { useFonts } from "expo-font";
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
@@ -10,7 +11,7 @@ export const styles = StyleSheet.create({
     },
     titles: {
         color:"#fdfaecff",
-        fontSize: 25,
+        fontSize: 22,
         fontWeight: "bold",
         textShadowColor:"#103462ff",
         textShadowOffset:{width:1, height: 2},
@@ -82,5 +83,22 @@ export const styles = StyleSheet.create({
         flexDirection:"row",
         alignItems:"center",
         gap:7
+    },
+    usvw1:{
+        flexDirection: "row", 
+        justifyContent:"space-between",
+        padding:10,
+        margin:10,
+        alignItems:"center"
+    },
+    tit2:{
+        fontFamily:"MouseMemoirs",
+        color:"#fdfaecff",
+        fontSize: 25,
+        fontWeight: "bold",
+        textShadowColor:"#103462ff",
+        textShadowOffset:{width:1, height: 2},
+        textShadowRadius:5,
+        
     }
 });
