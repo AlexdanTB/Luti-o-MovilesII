@@ -8,6 +8,7 @@ import { onAuthStateChanged } from "@firebase/auth";
 import { auth } from "../configs/firebaseConfig";
 import { Text, View } from "react-native";
 import FlappyScreen from "../screens/FlappyGameScreen";
+import { UserScreen } from "../screens/UserScreen";
 
 const Stack = createStackNavigator();
 
@@ -52,6 +53,7 @@ export const MyStack = () => {
                                             <>
                                             <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
                                             <Stack.Screen name="Flappy" component={FlappyScreen} options={{headerShown: false}}/>
+                                            <Stack.Screen name="User" component={UserScreen} options={{headerShown: false}}/>
                                             </>
                                         )
                                 }

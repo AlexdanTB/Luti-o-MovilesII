@@ -72,5 +72,15 @@ export const styles = StyleSheet.create({
         height:35,
         width:35,
         resizeMode:"contain"
+    },
+    mvw1:{
+        padding:7,
+        borderWidth:1,
+        borderColor: "#83f9ffff",
+        backgroundColor:"#ffffffa7",
+        borderRadius:20,
+        flexDirection:"row",
+        alignItems:"center",
+        gap:7
     }
 });

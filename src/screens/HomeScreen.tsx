@@ -5,6 +5,7 @@ import { GameButton } from '../components/GameButton'
 import { useUserStore } from '../store/useUserStore'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { useFonts } from 'expo-font'
+import { GameIconButton } from '../components/GameIconButton'
 
 export const HomeScreen = () => {
   const coins = useUserStore((state)=> state.coins)
@@ -26,6 +27,7 @@ export const HomeScreen = () => {
         <Image style={styles.luti0}
         source={require('../../assets/game/luti0.png')}></Image>
         <GameButton txt="JUGAR" onPress={()=> navigation.dispatch(CommonActions.navigate({name: 'Flappy'}))}></GameButton>
+        <GameIconButton icon='cog' onPress={()=> navigation.dispatch(CommonActions.navigate({name: 'User'}))}/>
     </ImageBackground>
     </View>
     
