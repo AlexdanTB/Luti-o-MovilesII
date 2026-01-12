@@ -1,11 +1,12 @@
-import React from 'react'
-import { Image, ImageBackground, Text, View } from 'react-native'
+import React, { useState } from 'react'
+import { Image, ImageBackground, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from '../theme/appStyle'
 import { useFonts } from 'expo-font'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { GameIconButton } from '../components/GameIconButton'
 import { auth } from '../configs/firebaseConfig'
 import { signOut } from '@firebase/auth'
+import { UpdateUserComponent } from '../components/UpdateUserComponent'
 
 export const UserScreen = () => {
     const navigation = useNavigation();
@@ -24,17 +25,24 @@ export const UserScreen = () => {
             
         }
     }
+
+    //Modal de actualización de datos
+    const [showModalUser, setshowModalUser] = useState<boolean>(false)
+
+
     return (
+        <>
         <View style={{ flex: 1 }}>
             <ImageBackground style={{ flex: 1 }}
                 source={require('../../assets/ui/bg0.png')}>
                 <View style={styles.usvw1}>
                     <Text style={styles.tit2}>Mi perfil</Text>
-                    <View style={styles.mvw1}>
+                    <TouchableOpacity style={styles.mvw1}
+                    onPress={()=>setshowModalUser(true)}>
                         <Image style={styles.coinimg}
                         source={require('../../assets/ui/icon.png')}/>
                         <Text style={styles.coinnum}>alexd</Text>
-                    </View>
+                    </TouchableOpacity>
                 </View>
                 <View>
                     <Text style={styles.titles}>Información de la cuenta</Text>
@@ -43,8 +51,9 @@ export const UserScreen = () => {
                 <View>
                     <GameIconButton icon="log-out" onPress={handleSignOut}></GameIconButton>
                 </View>
-
-            </ImageBackground>
+            </ImageBackground>            
         </View>
+        <UpdateUserComponent visible={showModalUser} hideModal={()=>setshowModalUser(false)}></UpdateUserComponent>
+        </>
     )
 }

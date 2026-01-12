@@ -98,7 +98,15 @@ export const styles = StyleSheet.create({
         fontWeight: "bold",
         textShadowColor:"#103462ff",
         textShadowOffset:{width:1, height: 2},
-        textShadowRadius:5,
-        
+        textShadowRadius:5,   
+    },
+    modalUser:{
+        padding: 25,
+        borderWidth: 1.2,
+        borderColor: "#65dbfcff",
+        backgroundColor: "#fffffff7",
+        borderRadius: 10,
+        gap: 20,
+        maxWidth:"80%"
     }
 });
