@@ -7,6 +7,7 @@ import { GameIconButton } from '../components/GameIconButton'
 import { auth } from '../configs/firebaseConfig'
 import { signOut } from '@firebase/auth'
 import { UpdateUserComponent } from '../components/UpdateUserComponent'
+import { Avatar } from '@kolking/react-native-avatar'
 
 export const UserScreen = () => {
     const navigation = useNavigation();
@@ -15,14 +16,14 @@ export const UserScreen = () => {
     });
 
     //Función para cerrar sesión
-    const handleSignOut = async ()=>{
+    const handleSignOut = async () => {
         try {
             await signOut(auth);
             //Resetear todas las screens de navegacion
-            navigation.dispatch(CommonActions.reset({index:0, routes:[{name: 'Login'}]}));
+            navigation.dispatch(CommonActions.reset({ index: 0, routes: [{ name: 'Login' }] }));
         } catch (error) {
             console.log(error);
-            
+
         }
     }
 
@@ -32,28 +33,27 @@ export const UserScreen = () => {
 
     return (
         <>
-        <View style={{ flex: 1 }}>
-            <ImageBackground style={{ flex: 1 }}
-                source={require('../../assets/ui/bg0.png')}>
-                <View style={styles.usvw1}>
-                    <Text style={styles.tit2}>Mi perfil</Text>
-                    <TouchableOpacity style={styles.mvw1}
-                    onPress={()=>setshowModalUser(true)}>
-                        <Image style={styles.coinimg}
-                        source={require('../../assets/ui/icon.png')}/>
-                        <Text style={styles.coinnum}>alexd</Text>
-                    </TouchableOpacity>
-                </View>
-                <View>
-                    <Text style={styles.titles}>Información de la cuenta</Text>
-                </View>
-                <View style={styles.vw2}></View>
-                <View>
-                    <GameIconButton icon="log-out" onPress={handleSignOut}></GameIconButton>
-                </View>
-            </ImageBackground>            
-        </View>
-        <UpdateUserComponent visible={showModalUser} hideModal={()=>setshowModalUser(false)}></UpdateUserComponent>
+            <View style={{ flex: 1 }}>
+                <ImageBackground style={{ flex: 1 }}
+                    source={require('../../assets/ui/bg0.png')}>
+                    <View style={styles.usvw1}>
+                        <Text style={styles.tit2}>Mi perfil</Text>
+                        <TouchableOpacity style={styles.mvw1}
+                            onPress={() => setshowModalUser(true)}>
+                            <Avatar size={35} source={require('../../assets/ui/icon.png')}></Avatar>
+                            <Text style={styles.coinnum}>alexd</Text>
+                        </TouchableOpacity>
+                    </View>
+                    <View>
+                        <Text style={styles.titles}>Información de la cuenta</Text>
+                    </View>
+                    <View style={styles.vw2}></View>
+                    <View>
+                        <GameIconButton icon="log-out" onPress={handleSignOut}></GameIconButton>
+                    </View>
+                </ImageBackground>
+            </View>
+                <UpdateUserComponent visible={showModalUser} hideModal={() => setshowModalUser(false)}></UpdateUserComponent>
         </>
     )
 }

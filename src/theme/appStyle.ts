@@ -104,9 +104,12 @@ export const styles = StyleSheet.create({
         padding: 25,
         borderWidth: 1.2,
         borderColor: "#65dbfcff",
-        backgroundColor: "#fffffff7",
+        backgroundColor: "#fffffff4",
         borderRadius: 10,
-        gap: 20,
-        maxWidth:"80%"
+        gap: 15,
+        minWidth:"80%",
+        alignSelf:"center",
+        position:"absolute",
+        top:50
     }
 });

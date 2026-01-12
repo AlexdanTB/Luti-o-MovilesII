@@ -1,9 +1,10 @@
 import { Avatar } from '@kolking/react-native-avatar'
 import React from 'react'
-import { Modal, View } from 'react-native'
+import { Modal, Text, TextInput, View } from 'react-native'
 import { styles } from '../theme/appStyle'
 import { GameIconButton } from './GameIconButton'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
+import { GameButton } from './GameButton'
 
 interface Props {
     visible: boolean,
@@ -12,16 +13,22 @@ interface Props {
 
 export const UpdateUserComponent = ({ visible, hideModal }: Props) => {
     return (
-            <Modal onDismiss={hideModal} visible={visible} transparent={true}>
+        <Modal onDismiss={hideModal} visible={visible} transparent={true}>
             <View style={styles.modalUser}>
                 <GameIconButton icon='cross' onPress={hideModal} sizeIcon={25} sizeBtn={40} />
                 <Avatar size={100} source={require('../../assets/ui/icon.png')}></Avatar>
-                <View style={{flexDirection:'row'}}>
-                    <GameIconButton icon='camera' onPress={() => { }} />
-                    <GameIconButton icon='images' onPress={() => { }} />
+                <View style={{gap:15, alignItems:"center"}}>
+                    <Text>Cambiar foto de perfil</Text>
+                    <View style={{ flexDirection: 'row', gap: 15 }}>
+                        <GameIconButton icon='camera' sizeBtn={55} sizeIcon={28} onPress={() => { }} />
+                        <GameIconButton icon='images' sizeBtn={55} sizeIcon={28} onPress={() => { }} />
+                    </View>
+                    <Text>Cambiar nick</Text>
+                    <TextInput style={styles.txtInput}/>
+                    <GameButton txt='Actualizar' onPress={() => {}}/>
                 </View>
+
             </View>
         </Modal>
-      
     )
 }
