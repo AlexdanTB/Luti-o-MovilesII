@@ -38,7 +38,7 @@ export const styles = StyleSheet.create({
         padding:12,
         borderWidth:0.5,
         borderColor: "#0b489eff",
-        backgroundColor:"#ffffffdc",
+        backgroundColor:"#ffffff2f",
         borderRadius:10
     },
     logo:{

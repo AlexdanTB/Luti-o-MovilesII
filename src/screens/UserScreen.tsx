@@ -2,14 +2,28 @@ import React from 'react'
 import { Image, ImageBackground, Text, View } from 'react-native'
 import { styles } from '../theme/appStyle'
 import { useFonts } from 'expo-font'
-import { useNavigation } from '@react-navigation/native'
+import { CommonActions, useNavigation } from '@react-navigation/native'
 import { GameIconButton } from '../components/GameIconButton'
+import { auth } from '../configs/firebaseConfig'
+import { signOut } from '@firebase/auth'
 
 export const UserScreen = () => {
     const navigation = useNavigation();
     const [loaded, error] = useFonts({
         'MouseMemoirs': require('../../assets/fonts/MouseMemoirs-Regular.ttf'),
     });
+
+    //Función para cerrar sesión
+    const handleSignOut = async ()=>{
+        try {
+            await signOut(auth);
+            //Resetear todas las screens de navegacion
+            navigation.dispatch(CommonActions.reset({index:0, routes:[{name: 'Login'}]}));
+        } catch (error) {
+            console.log(error);
+            
+        }
+    }
     return (
         <View style={{ flex: 1 }}>
             <ImageBackground style={{ flex: 1 }}
@@ -27,7 +41,7 @@ export const UserScreen = () => {
                 </View>
                 <View style={styles.vw2}></View>
                 <View>
-                    <GameIconButton icon="log-out" onPress={()=>{}}></GameIconButton>
+                    <GameIconButton icon="log-out" onPress={handleSignOut}></GameIconButton>
                 </View>
 
             </ImageBackground>

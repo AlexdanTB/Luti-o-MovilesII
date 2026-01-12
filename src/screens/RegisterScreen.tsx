@@ -10,6 +10,8 @@ import { styles } from '../theme/appStyle';
 interface FormRegister {
     email: string;
     password: string;
+    nick: string;
+    age: number | string;
 }
 
 
@@ -20,7 +22,9 @@ export const RegisterScreen = () => {
     //UseState del formulario de registro
     const [formRegister, setformRegister] = useState<FormRegister>({
         email: "",
-        password: ""
+        password: "",
+        nick: "",
+        age: ""
     });
 
     //Hook para actualizar el estado del formulario
@@ -40,7 +44,9 @@ export const RegisterScreen = () => {
             //console.log("Registro Exitoso");
             setformRegister({
                 email: "",
-                password: ""
+                password: "",
+                nick: "",
+                age: ""
             })
 
         } catch (error) {
@@ -58,6 +64,28 @@ export const RegisterScreen = () => {
                     source={require('../../assets/ui/logo.png')} />
 
                 <Text style={styles.titles}>Registrate</Text>
+
+
+                <View style={[styles.vw2, {flexDirection:'row'}]}>
+                    <View>
+                        <Text style={styles.subt}>Nick/Usuario</Text>
+                        <TextInput style={[styles.txtInput, {width:175}]}
+                            placeholder='Escribe el nombre de usuario'
+                            onChangeText={(value) => handleInputChange("nick", value)}
+                            value={formRegister.nick} />
+                    </View>
+                    <View>
+                        <Text style={styles.subt}>Edad</Text>
+                        <TextInput style={[styles.txtInput, {width:75}]}
+                            placeholder='Ej: 18'
+                            onChangeText={(value) => handleInputChange("age", value)}
+                            value={formRegister.age.toString()}
+                            keyboardType='numeric' />
+                    </View>
+
+
+                </View>
+
                 <View style={styles.vw2}>
                     <Text style={styles.subt}>Correo electrónico</Text>
                     <TextInput style={styles.txtInput}
