@@ -6,9 +6,10 @@ import { NavigationContainer } from "@react-navigation/native";
 import { useEffect, useState } from "react";
 import { onAuthStateChanged } from "@firebase/auth";
 import { auth } from "../configs/firebaseConfig";
-import { Text, View } from "react-native";
+import { ActivityIndicator, Image, ImageBackground, Text, View } from "react-native";
 import FlappyScreen from "../screens/FlappyGameScreen";
 import { UserScreen } from "../screens/UserScreen";
+import { styles } from "../theme/appStyle";
 
 const Stack = createStackNavigator();
 
@@ -34,14 +35,16 @@ export const MyStack = () => {
             {
                 isLoading ?
                     (
-                        <View>
-                            <Text>Cargando</Text>
-                        </View>
+                        <ImageBackground source={require('../../assets/ui/bg0.png')}>
+                            <ActivityIndicator size='large' color="#FFEC33" />
+                            <Image style={styles.logo}
+                                source={require('../../assets/ui/logo.png')} />
+                        </ImageBackground>
                     )
                     :
                     (
                         <NavigationContainer>
-                            <Stack.Navigator initialRouteName={isAuth? 'Home': 'Login'}>
+                            <Stack.Navigator initialRouteName={isAuth ? 'Home' : 'Login'}>
                                 <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
                                 <Stack.Screen name="Register" component={RegisterScreen} options={{ headerShown: false }} />
                                 <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
