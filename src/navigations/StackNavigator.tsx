@@ -41,22 +41,12 @@ export const MyStack = () => {
                     :
                     (
                         <NavigationContainer>
-                            <Stack.Navigator>
-                                {
-                                    !isAuth ?
-                                        (<>
-                                            <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
-                                            <Stack.Screen name="Register" component={RegisterScreen} options={{ headerShown: false }} />
-                                        </>)
-                                        :
-                                        (
-                                            <>
-                                            <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
-                                            <Stack.Screen name="Flappy" component={FlappyScreen} options={{headerShown: false}}/>
-                                            <Stack.Screen name="User" component={UserScreen} options={{headerShown: false}}/>
-                                            </>
-                                        )
-                                }
+                            <Stack.Navigator initialRouteName={isAuth? 'Home': 'Login'}>
+                                <Stack.Screen name="Login" component={LoginScreen} options={{ headerShown: false }} />
+                                <Stack.Screen name="Register" component={RegisterScreen} options={{ headerShown: false }} />
+                                <Stack.Screen name="Home" component={HomeScreen} options={{ headerShown: false }} />
+                                <Stack.Screen name="Flappy" component={FlappyScreen} options={{ headerShown: false }} />
+                                <Stack.Screen name="User" component={UserScreen} options={{ headerShown: false }} />
                             </Stack.Navigator>
                         </NavigationContainer>
                     )
