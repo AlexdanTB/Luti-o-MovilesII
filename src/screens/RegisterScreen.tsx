@@ -1,13 +1,14 @@
 import { CommonActions, useNavigation } from '@react-navigation/native';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import React, { useState } from 'react'
 import { Image, ImageBackground, Text, TextInput, View } from 'react-native'
 import { auth } from '../configs/firebaseConfig';
 import { GameButton } from '../components/GameButton';
 import { styles } from '../theme/appStyle';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Interfaz para formulario de registro
-interface FormRegister {
+export interface FormRegister {
     email: string;
     password: string;
     nick: string;
@@ -40,6 +41,7 @@ export const RegisterScreen = () => {
         }
         try {
             const response = await createUserWithEmailAndPassword(auth, formRegister.email, formRegister.password)
+            .then((createdUser)=>{updateProfile(createdUser.user,{displayName: formRegister.nick})})
             console.log(response)
             console.log("Registro Exitoso");
             setformRegister({

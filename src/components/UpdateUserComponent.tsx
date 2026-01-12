@@ -3,7 +3,6 @@ import React from 'react'
 import { Modal, Text, TextInput, View } from 'react-native'
 import { styles } from '../theme/appStyle'
 import { GameIconButton } from './GameIconButton'
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 import { GameButton } from './GameButton'
 
 interface Props {

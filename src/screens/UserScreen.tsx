@@ -1,19 +1,48 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Image, ImageBackground, Text, TouchableOpacity, View } from 'react-native'
 import { styles } from '../theme/appStyle'
 import { useFonts } from 'expo-font'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { GameIconButton } from '../components/GameIconButton'
 import { auth } from '../configs/firebaseConfig'
-import { signOut } from '@firebase/auth'
+import firebase, { signOut } from '@firebase/auth'
 import { UpdateUserComponent } from '../components/UpdateUserComponent'
 import { Avatar } from '@kolking/react-native-avatar'
+
+interface User {
+    nick: string,
+    photo: string,
+}
 
 export const UserScreen = () => {
     const navigation = useNavigation();
     const [loaded, error] = useFonts({
         'MouseMemoirs': require('../../assets/fonts/MouseMemoirs-Regular.ttf'),
     });
+
+
+    //useState para establecer la interfaz del usuario autenticado
+    const [userAuth, setUserAuth] = useState<firebase.User | null>(null)
+
+    //useState para trabajr con los datos de usuario
+    const [user, setuser] = useState<User>({
+        nick: "",
+        photo: ""
+    })
+
+    useEffect(() => {    
+        const unsuscribe = auth.onAuthStateChanged((currentUser) => {
+            if (currentUser) {
+                setUserAuth(currentUser);
+                setuser({
+                    nick: currentUser?.displayName ?? "",
+                    photo: currentUser?.photoURL ?? ""
+                })
+            }
+        })
+        return unsuscribe;
+    }, [])
+
 
     //Función para cerrar sesión
     const handleSignOut = async () => {
@@ -40,8 +69,12 @@ export const UserScreen = () => {
                         <Text style={styles.tit2}>Mi perfil</Text>
                         <TouchableOpacity style={styles.mvw1}
                             onPress={() => setshowModalUser(true)}>
-                            <Avatar size={35} source={require('../../assets/ui/icon.png')}></Avatar>
-                            <Text style={styles.coinnum}>alexd</Text>
+                            {user.photo ?
+                                (<Avatar size={35} source={{ uri: user.photo }}></Avatar>)
+                                :
+                                (<Avatar size={35} source={require('../../assets/ui/icon.png')}></Avatar>)}
+
+                            <Text style={styles.coinnum}>{user.nick}</Text>
                         </TouchableOpacity>
                     </View>
                     <View>
@@ -53,7 +86,7 @@ export const UserScreen = () => {
                     </View>
                 </ImageBackground>
             </View>
-                <UpdateUserComponent visible={showModalUser} hideModal={() => setshowModalUser(false)}></UpdateUserComponent>
+            <UpdateUserComponent visible={showModalUser} hideModal={() => setshowModalUser(false)}></UpdateUserComponent>
         </>
     )
 }
