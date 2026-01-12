@@ -35,7 +35,8 @@ export const MyStack = () => {
             {
                 isLoading ?
                     (
-                        <ImageBackground source={require('../../assets/ui/bg0.png')}>
+                        <ImageBackground style={{flex:1, justifyContent:'center', alignItems:'center', gap:15}}
+                        source={require('../../assets/ui/bg0.png')}>
                             <ActivityIndicator size='large' color="#FFEC33" />
                             <Image style={styles.logo}
                                 source={require('../../assets/ui/logo.png')} />

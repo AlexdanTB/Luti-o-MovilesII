@@ -34,20 +34,21 @@ export const RegisterScreen = () => {
 
     //Hook registrar/validar usuario
     const handleRegister = async () => {
-        if (formRegister.email === "" || formRegister.password === "") {
+        if (formRegister.email === "" || formRegister.password === "" || formRegister.nick==="" || formRegister.age === "") {
             console.log("Completar campos");
             return;
         }
         try {
             const response = await createUserWithEmailAndPassword(auth, formRegister.email, formRegister.password)
             console.log(response)
-            //console.log("Registro Exitoso");
+            console.log("Registro Exitoso");
             setformRegister({
                 email: "",
                 password: "",
                 nick: "",
                 age: ""
-            })
+            });
+            navigation.goBack();
 
         } catch (error) {
             console.log(error);
@@ -103,7 +104,7 @@ export const RegisterScreen = () => {
 
                 <GameButton onPress={handleRegister} txt="Registrar"></GameButton>
 
-                <Text onPress={() => navigation.dispatch(CommonActions.navigate({ name: 'Login' }))}>¿Ya tienes una cuenta? Inicia sesión</Text>
+                <Text onPress={() => navigation.goBack()}>¿Ya tienes una cuenta? Inicia sesión</Text>
             </View>
         </ImageBackground>
 

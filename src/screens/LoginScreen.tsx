@@ -39,7 +39,8 @@ export const LoginScreen = () => {
             setformLogin({
                 email: "",
                 password: ""
-            })
+            })  
+            navigation.dispatch(CommonActions.navigate({name:'Home'}))
             console.log("Ingreso exitoso");
 
         } catch (error) {
