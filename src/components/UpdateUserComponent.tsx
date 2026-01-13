@@ -1,20 +1,39 @@
 import { Avatar } from '@kolking/react-native-avatar'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Modal, Text, TextInput, View } from 'react-native'
 import { styles } from '../theme/appStyle'
 import { GameIconButton } from './GameIconButton'
 import { GameButton } from './GameButton'
 
-interface Props {
-    visible: boolean,
-    hideModal: () => void
+
+interface User {
+    nick: string,
+    photo: string,
 }
 
-export const UpdateUserComponent = ({ visible, hideModal }: Props) => {
+interface Props {
+    visible: boolean,
+    hideModal: () => void,
+    user : User;
+}
+
+export const UpdateUserComponent = ({ visible, hideModal, user }: Props) => {
+    const [formEdit, setformEdit] = useState<User>(user)
+    console.log("usestate init", formEdit);
+    
+
+    const handleInputChange = (key: string, value: string)=>{
+        setformEdit({...formEdit, [key]: value})
+    }
+
+    useEffect(()=>{
+        console.log("useeffect", user);        
+        setformEdit(user)
+    },[user])
     return (
         <Modal onDismiss={hideModal} visible={visible} transparent={true}>
             <View style={styles.modalUser}>
-                <GameIconButton icon='cross' onPress={hideModal} sizeIcon={25} sizeBtn={40} />
+                <GameIconButton icon='cross' onPress={hideModal} sizeIcon={25} sizeBtn={40}/>
                 <Avatar size={100} source={require('../../assets/ui/icon.png')}></Avatar>
                 <View style={{gap:15, alignItems:"center"}}>
                     <Text>Cambiar foto de perfil</Text>
@@ -23,7 +42,9 @@ export const UpdateUserComponent = ({ visible, hideModal }: Props) => {
                         <GameIconButton icon='images' sizeBtn={55} sizeIcon={28} onPress={() => { }} />
                     </View>
                     <Text>Cambiar nick</Text>
-                    <TextInput style={styles.txtInput}/>
+                    <TextInput style={styles.txtInput}
+                    value={formEdit.nick}
+                    onChangeText={(value)=>handleInputChange("nick", value)}/>
                     <GameButton txt='Actualizar' onPress={() => {}}/>
                 </View>
 

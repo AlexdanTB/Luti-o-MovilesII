@@ -59,6 +59,8 @@ export const UserScreen = () => {
     //Modal de actualización de datos
     const [showModalUser, setshowModalUser] = useState<boolean>(false)
 
+    const handleUpdateUser = ()=>{}
+
 
     return (
         <>
@@ -86,7 +88,7 @@ export const UserScreen = () => {
                     </View>
                 </ImageBackground>
             </View>
-            <UpdateUserComponent visible={showModalUser} hideModal={() => setshowModalUser(false)}></UpdateUserComponent>
+            <UpdateUserComponent visible={showModalUser} hideModal={() => setshowModalUser(false)} user={user}></UpdateUserComponent>
         </>
     )
 }
