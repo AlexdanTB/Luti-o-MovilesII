@@ -15,15 +15,21 @@ interface Props {
     visible: boolean,
     hideModal: () => void,
     user : User;
+    onSave: (user: User) => void
 }
 
-export const UpdateUserComponent = ({ visible, hideModal, user }: Props) => {
+export const UpdateUserComponent = ({ visible, hideModal, user, onSave }: Props) => {
     const [formEdit, setformEdit] = useState<User>(user)
     console.log("usestate init", formEdit);
     
 
     const handleInputChange = (key: string, value: string)=>{
         setformEdit({...formEdit, [key]: value})
+    }
+
+
+    const handleUpdate = ()=>{
+        onSave(formEdit)
     }
 
     useEffect(()=>{
@@ -45,7 +51,7 @@ export const UpdateUserComponent = ({ visible, hideModal, user }: Props) => {
                     <TextInput style={styles.txtInput}
                     value={formEdit.nick}
                     onChangeText={(value)=>handleInputChange("nick", value)}/>
-                    <GameButton txt='Actualizar' onPress={() => {}}/>
+                    <GameButton txt='Actualizar' onPress={handleUpdate}/>
                 </View>
 
             </View>

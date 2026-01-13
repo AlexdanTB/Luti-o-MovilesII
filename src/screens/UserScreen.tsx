@@ -5,7 +5,7 @@ import { useFonts } from 'expo-font'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { GameIconButton } from '../components/GameIconButton'
 import { auth } from '../configs/firebaseConfig'
-import firebase, { signOut } from '@firebase/auth'
+import firebase, { signOut, updateProfile } from '@firebase/auth'
 import { UpdateUserComponent } from '../components/UpdateUserComponent'
 import { Avatar } from '@kolking/react-native-avatar'
 
@@ -59,7 +59,20 @@ export const UserScreen = () => {
     //Modal de actualización de datos
     const [showModalUser, setshowModalUser] = useState<boolean>(false)
 
-    const handleUpdateUser = ()=>{}
+    const handleUpdateUser = async(userNew: User)=>{
+        let photoURL = userAuth?.photoURL;
+        setuser(userNew)
+        console.log('setuser:', userNew);
+
+        console.log('displayname:', user.nick);
+        
+        await updateProfile(userAuth!, {
+            displayName: userNew.nick            
+        })
+        console.log('updateP', user.nick);
+        setshowModalUser(false)
+        
+    }
 
 
     return (
@@ -88,7 +101,7 @@ export const UserScreen = () => {
                     </View>
                 </ImageBackground>
             </View>
-            <UpdateUserComponent visible={showModalUser} hideModal={() => setshowModalUser(false)} user={user}></UpdateUserComponent>
+            <UpdateUserComponent visible={showModalUser} hideModal={() => setshowModalUser(false)} user={user} onSave={handleUpdateUser}></UpdateUserComponent>
         </>
     )
 }
