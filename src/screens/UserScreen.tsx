@@ -4,10 +4,11 @@ import { styles } from '../theme/appStyle'
 import { useFonts } from 'expo-font'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { GameIconButton } from '../components/GameIconButton'
-import { auth } from '../configs/firebaseConfig'
+import { auth, storage } from '../configs/firebaseConfig'
 import firebase, { signOut, updateProfile } from '@firebase/auth'
 import { UpdateUserComponent } from '../components/UpdateUserComponent'
 import { Avatar } from '@kolking/react-native-avatar'
+import { getDownloadURL, ref as refStorage, uploadBytes } from 'firebase/storage'
 
 interface User {
     nick: string,
@@ -58,6 +59,15 @@ export const UserScreen = () => {
 
     //Modal de actualización de datos
     const [showModalUser, setshowModalUser] = useState<boolean>(false)
+
+    //Función para subir imagen a Firebase Storage
+    const uploadImage = async (uri: string)=>{
+        const response = await fetch(uri);
+        const blob = await response.blob();
+        const fileRef = refStorage(storage, `avatars/${userAuth?.uid}`);
+        await uploadBytes(fileRef, blob);
+        return await getDownloadURL(fileRef);
+    }
 
     const handleUpdateUser = async(userNew: User)=>{
         let photoURL = userAuth?.photoURL;
