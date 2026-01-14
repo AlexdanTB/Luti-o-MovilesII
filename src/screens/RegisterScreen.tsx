@@ -1,15 +1,18 @@
 import { CommonActions, useNavigation } from '@react-navigation/native';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import React, { useState } from 'react'
 import { Image, ImageBackground, Text, TextInput, View } from 'react-native'
 import { auth } from '../configs/firebaseConfig';
 import { GameButton } from '../components/GameButton';
 import { styles } from '../theme/appStyle';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Interfaz para formulario de registro
-interface FormRegister {
+export interface FormRegister {
     email: string;
     password: string;
+    nick: string;
+    age: number | string;
 }
 
 
@@ -20,7 +23,9 @@ export const RegisterScreen = () => {
     //UseState del formulario de registro
     const [formRegister, setformRegister] = useState<FormRegister>({
         email: "",
-        password: ""
+        password: "",
+        nick: "",
+        age: ""
     });
 
     //Hook para actualizar el estado del formulario
@@ -30,18 +35,22 @@ export const RegisterScreen = () => {
 
     //Hook registrar/validar usuario
     const handleRegister = async () => {
-        if (formRegister.email === "" || formRegister.password === "") {
+        if (formRegister.email === "" || formRegister.password === "" || formRegister.nick==="" || formRegister.age === "") {
             console.log("Completar campos");
             return;
         }
         try {
             const response = await createUserWithEmailAndPassword(auth, formRegister.email, formRegister.password)
+            .then((createdUser)=>{updateProfile(createdUser.user,{displayName: formRegister.nick})})
             console.log(response)
-            //console.log("Registro Exitoso");
+            console.log("Registro Exitoso");
             setformRegister({
                 email: "",
-                password: ""
-            })
+                password: "",
+                nick: "",
+                age: ""
+            });
+            navigation.goBack();
 
         } catch (error) {
             console.log(error);
@@ -58,6 +67,28 @@ export const RegisterScreen = () => {
                     source={require('../../assets/ui/logo.png')} />
 
                 <Text style={styles.titles}>Registrate</Text>
+
+
+                <View style={[styles.vw2, {flexDirection:'row'}]}>
+                    <View>
+                        <Text style={styles.subt}>Nick/Usuario</Text>
+                        <TextInput style={[styles.txtInput, {width:175}]}
+                            placeholder='Escribe el nombre de usuario'
+                            onChangeText={(value) => handleInputChange("nick", value)}
+                            value={formRegister.nick} />
+                    </View>
+                    <View>
+                        <Text style={styles.subt}>Edad</Text>
+                        <TextInput style={[styles.txtInput, {width:75}]}
+                            placeholder='Ej: 18'
+                            onChangeText={(value) => handleInputChange("age", value)}
+                            value={formRegister.age.toString()}
+                            keyboardType='numeric' />
+                    </View>
+
+
+                </View>
+
                 <View style={styles.vw2}>
                     <Text style={styles.subt}>Correo electrónico</Text>
                     <TextInput style={styles.txtInput}
@@ -75,7 +106,7 @@ export const RegisterScreen = () => {
 
                 <GameButton onPress={handleRegister} txt="Registrar"></GameButton>
 
-                <Text onPress={() => navigation.dispatch(CommonActions.navigate({ name: 'Login' }))}>¿Ya tienes una cuenta? Inicia sesión</Text>
+                <Text onPress={() => navigation.goBack()}>¿Ya tienes una cuenta? Inicia sesión</Text>
             </View>
         </ImageBackground>
 

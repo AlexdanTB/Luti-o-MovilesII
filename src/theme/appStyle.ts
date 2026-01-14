@@ -1,3 +1,4 @@
+import { useFonts } from "expo-font";
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
@@ -9,12 +10,12 @@ export const styles = StyleSheet.create({
         gap: 10
     },
     titles: {
-        color:"#fdfaecff",
-        fontSize: 25,
-        fontWeight: "bold",
+        color:"rgb(255, 253, 245)",
+        fontSize: 22,
+        fontWeight: "500",
         textShadowColor:"#103462ff",
-        textShadowOffset:{width:1, height: 2},
-        textShadowRadius:5
+        textShadowOffset:{width:1, height: 1},
+        textShadowRadius:3
     },
     subt: {
         textAlign: "center",
@@ -37,7 +38,7 @@ export const styles = StyleSheet.create({
         padding:12,
         borderWidth:0.5,
         borderColor: "#0b489eff",
-        backgroundColor:"#ffffffdc",
+        backgroundColor:"#ffffff2f",
         borderRadius:10
     },
     logo:{
@@ -72,5 +73,50 @@ export const styles = StyleSheet.create({
         height:35,
         width:35,
         resizeMode:"contain"
+    },
+    mvw1:{
+        padding:7,
+        borderWidth:1,
+        borderColor: "#83f9ffff",
+        backgroundColor:"#ffffffa7",
+        borderRadius:20,
+        flexDirection:"row",
+        alignItems:"center",
+        gap:7
+    },
+    usvw1:{
+        flexDirection: "row", 
+        justifyContent:"space-between",
+        padding:10,
+        margin:10,
+        alignItems:"center"
+    },
+    tit2:{
+        fontFamily:"MouseMemoirs",
+        color:"#fdfaecff",
+        fontSize: 35,
+        textShadowColor:"#103462ff",
+        textShadowOffset:{width:1, height: 1},
+        textShadowRadius:5,   
+    },
+    modalUser:{
+        padding: 25,
+        borderWidth: 1.2,
+        borderColor: "#65dbfcff",
+        backgroundColor: "#fffffff4",
+        borderRadius: 10,
+        gap: 15,
+        minWidth:"80%",
+        alignSelf:"center",
+        position:"absolute",
+        top:50
+    },
+    tit3:{
+        fontSize:25,
+        fontFamily:"MouseMemoirs", 
+        color:"#fefde8", 
+        textShadowColor:"#103462ff",
+        textShadowOffset:{width:1, height: 1},
+        textShadowRadius:3
     }
 });
