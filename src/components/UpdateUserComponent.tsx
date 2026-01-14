@@ -27,6 +27,26 @@ export const UpdateUserComponent = ({ visible, hideModal, user, onUpdate }: Prop
         setformEdit({ ...formEdit, [key]: value })
     }
 
+    //Función para abrir cámara y tomar foto
+    const takePhoto = async()=>{
+        const {status} = await ImagePicker.requestCameraPermissionsAsync();
+        if (status !== 'granted'){
+            alert('Se requieren permisos para usar la cámara');
+            return;
+        }
+
+        let result = await ImagePicker.launchCameraAsync({
+            allowsEditing: true,
+            aspect:[1,1],
+            quality:0.5
+        })
+        if(!result.canceled){
+            setformEdit({...formEdit, "photo": result.assets[0].uri})
+        }
+    }
+
+
+
     //Función para seleccinar imagen desde el dispositivo
     const pickImage = async () => {
         let result = await ImagePicker.launchImageLibraryAsync({
@@ -58,7 +78,7 @@ export const UpdateUserComponent = ({ visible, hideModal, user, onUpdate }: Prop
                 <View style={{ gap: 15, alignItems: "center" }}>
                     <Text>Cambiar foto de perfil</Text>
                     <View style={{ flexDirection: 'row', gap: 15 }}>
-                        <GameIconButton icon='camera' sizeBtn={55} sizeIcon={28} onPress={() => { }} />
+                        <GameIconButton icon='camera' sizeBtn={55} sizeIcon={28} onPress={takePhoto} />
                         <GameIconButton icon='images' sizeBtn={55} sizeIcon={28} onPress={pickImage} />
                     </View>
                     <Text>Cambiar nick</Text>
