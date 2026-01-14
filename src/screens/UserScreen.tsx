@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Image, ImageBackground, Text, TouchableOpacity, View } from 'react-native'
+import { Image, ImageBackground, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from '../theme/appStyle'
 import { useFonts } from 'expo-font'
 import { CommonActions, useNavigation } from '@react-navigation/native'
@@ -96,7 +96,7 @@ export const UserScreen = () => {
                 <ImageBackground style={{ flex: 1 }}
                     source={require('../../assets/ui/bg0.png')}>
                     <View style={styles.usvw1}>
-                        <View style={{gap:10, flexDirection:"row", alignItems:"center"}}>
+                        <View style={{ gap: 10, flexDirection: "row", alignItems: "center" }}>
                             <GameIconButton icon='chevron-left' sizeBtn={30} sizeIcon={26} onPress={() => navigation.goBack()} />
                             <Text style={styles.tit2}>Mi perfil</Text>
                         </View>
@@ -111,18 +111,26 @@ export const UserScreen = () => {
                             <Text style={styles.coinnum}>{user.nick}</Text>
                         </TouchableOpacity>
                     </View>
-                    <View>
-                        <Text style={styles.titles}>Información de la cuenta</Text>
+                    <View style={{ justifyContent: "center", alignItems: "center" }}>
+                        <View>
+                            <Text style={styles.titles}>Información de la cuenta</Text>
+                        </View>
+                        <View style={styles.vw2}>
+                            <Text style={styles.subt}>Correo electrónico</Text>
+                            <TextInput style={styles.txtInput}
+                                value={userAuth?.email!}
+                                editable={false} />
+                            <View style={{ flexDirection: "row", justifyContent: "center", alignItems: "center", gap: 10, marginTop: 10 }}>
+                                <Text style={styles.tit3}>Cerrar sesión</Text>
+                                <GameIconButton icon='log-out'
+                                    sizeBtn={45}
+                                    sizeIcon={25}
+                                    onPress={handleSignOut} />
+                            </View>
+                        </View>
+
                     </View>
-                    <View style={styles.vw2}></View>
-                    <View style={{flexDirection:"row", justifyContent:"center", alignItems:"center", gap:10}}>
-                        <GameIconButton icon='log-out'
-                        sizeBtn={50} 
-                        sizeIcon={30}
-                        onPress={handleSignOut}/>
-                        <Text style={styles.tit3}>Cerrar sesión</Text>
-                                         
-                    </View>
+
                 </ImageBackground>
             </View>
             <UpdateUserComponent visible={showModalUser} hideModal={() => setshowModalUser(false)} user={user} onUpdate={handleUpdateUser}></UpdateUserComponent>
