@@ -11,12 +11,14 @@ import { Avatar } from '@kolking/react-native-avatar'
 import { getDownloadURL, ref as refStorage, uploadBytes } from 'firebase/storage'
 
 
+
 interface User {
     nick: string,
     photo: string,
 }
 
 export const UserScreen = () => {
+
     const navigation = useNavigation();
     const [loaded, error] = useFonts({
         'MouseMemoirs': require('../../assets/fonts/MouseMemoirs-Regular.ttf'),
@@ -94,7 +96,11 @@ export const UserScreen = () => {
                 <ImageBackground style={{ flex: 1 }}
                     source={require('../../assets/ui/bg0.png')}>
                     <View style={styles.usvw1}>
-                        <Text style={styles.tit2}>Mi perfil</Text>
+                        <View style={{gap:10, flexDirection:"row", alignItems:"center"}}>
+                            <GameIconButton icon='chevron-left' sizeBtn={30} sizeIcon={26} onPress={() => navigation.goBack()} />
+                            <Text style={styles.tit2}>Mi perfil</Text>
+                        </View>
+
                         <TouchableOpacity style={styles.mvw1}
                             onPress={() => setshowModalUser(true)}>
                             {user.photo ?
@@ -109,8 +115,13 @@ export const UserScreen = () => {
                         <Text style={styles.titles}>Información de la cuenta</Text>
                     </View>
                     <View style={styles.vw2}></View>
-                    <View>
-                        <GameIconButton icon="log-out" onPress={handleSignOut}></GameIconButton>
+                    <View style={{flexDirection:"row", justifyContent:"center", alignItems:"center", gap:10}}>
+                        <GameIconButton icon='log-out'
+                        sizeBtn={50} 
+                        sizeIcon={30}
+                        onPress={handleSignOut}/>
+                        <Text style={styles.tit3}>Cerrar sesión</Text>
+                                         
                     </View>
                 </ImageBackground>
             </View>

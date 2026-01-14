@@ -10,12 +10,12 @@ export const styles = StyleSheet.create({
         gap: 10
     },
     titles: {
-        color:"#fdfaecff",
+        color:"rgb(255, 253, 245)",
         fontSize: 22,
-        fontWeight: "bold",
+        fontWeight: "500",
         textShadowColor:"#103462ff",
-        textShadowOffset:{width:1, height: 2},
-        textShadowRadius:5
+        textShadowOffset:{width:1, height: 1},
+        textShadowRadius:3
     },
     subt: {
         textAlign: "center",
@@ -94,10 +94,9 @@ export const styles = StyleSheet.create({
     tit2:{
         fontFamily:"MouseMemoirs",
         color:"#fdfaecff",
-        fontSize: 25,
-        fontWeight: "bold",
+        fontSize: 35,
         textShadowColor:"#103462ff",
-        textShadowOffset:{width:1, height: 2},
+        textShadowOffset:{width:1, height: 1},
         textShadowRadius:5,   
     },
     modalUser:{
@@ -111,5 +110,13 @@ export const styles = StyleSheet.create({
         alignSelf:"center",
         position:"absolute",
         top:50
+    },
+    tit3:{
+        fontSize:25,
+        fontFamily:"MouseMemoirs", 
+        color:"#fefde8", 
+        textShadowColor:"#103462ff",
+        textShadowOffset:{width:1, height: 1},
+        textShadowRadius:3
     }
 });
