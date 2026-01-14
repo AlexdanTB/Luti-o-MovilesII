@@ -10,6 +10,7 @@ import { UpdateUserComponent } from '../components/UpdateUserComponent'
 import { Avatar } from '@kolking/react-native-avatar'
 import { getDownloadURL, ref as refStorage, uploadBytes } from 'firebase/storage'
 
+
 interface User {
     nick: string,
     photo: string,
@@ -31,7 +32,7 @@ export const UserScreen = () => {
         photo: ""
     })
 
-    useEffect(() => {    
+    useEffect(() => {
         const unsuscribe = auth.onAuthStateChanged((currentUser) => {
             if (currentUser) {
                 setUserAuth(currentUser);
@@ -61,27 +62,29 @@ export const UserScreen = () => {
     const [showModalUser, setshowModalUser] = useState<boolean>(false)
 
     //Función para subir imagen a Firebase Storage
-    const uploadImage = async (uri: string)=>{
+    const uploadImage = async (uri: string) => {
         const response = await fetch(uri);
         const blob = await response.blob();
         const fileRef = refStorage(storage, `avatars/${userAuth?.uid}`);
+        console.log('refStorage: ', `avatars/${userAuth?.uid}`);
         await uploadBytes(fileRef, blob);
         return await getDownloadURL(fileRef);
     }
 
-    const handleUpdateUser = async(userNew: User)=>{
+    const handleUpdateUser = async (userNew: User) => {
         let photoURL = userAuth?.photoURL;
+        if (userNew.photo !== userAuth?.photoURL) {
+            photoURL = await uploadImage(userNew.photo)
+            console.log("Imagen subida");
+        }
         setuser(userNew)
-        console.log('setuser:', userNew);
-
-        console.log('displayname:', user.nick);
-        
         await updateProfile(userAuth!, {
-            displayName: userNew.nick            
+            displayName: userNew.nick,
+            photoURL: photoURL
         })
-        console.log('updateP', user.nick);
+        console.log('Actulizado Firebase:');
         setshowModalUser(false)
-        
+
     }
 
 
@@ -111,7 +114,7 @@ export const UserScreen = () => {
                     </View>
                 </ImageBackground>
             </View>
-            <UpdateUserComponent visible={showModalUser} hideModal={() => setshowModalUser(false)} user={user} onSave={handleUpdateUser}></UpdateUserComponent>
+            <UpdateUserComponent visible={showModalUser} hideModal={() => setshowModalUser(false)} user={user} onUpdate={handleUpdateUser}></UpdateUserComponent>
         </>
     )
 }
