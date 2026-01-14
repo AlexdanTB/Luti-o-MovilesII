@@ -128,7 +128,7 @@ export const UserScreen = () => {
                                     onPress={handleSignOut} />
                             </View>
                         </View>
-
+                        <Text style={styles.titles}>Puntuación</Text>
                     </View>
 
                 </ImageBackground>
