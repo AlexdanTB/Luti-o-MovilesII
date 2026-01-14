@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Image, ImageBackground, Text, View } from 'react-native'
 import { styles } from '../theme/appStyle'
 import { GameButton } from '../components/GameButton'
@@ -8,12 +8,17 @@ import { useFonts } from 'expo-font'
 import { GameIconButton } from '../components/GameIconButton'
 
 export const HomeScreen = () => {
-  const coins = useUserStore((state) => state.coins)
   const [loaded, error] = useFonts({
     'MouseMemoirs': require('../../assets/fonts/MouseMemoirs-Regular.ttf'),
   });
-
   const navigation = useNavigation();
+
+  const syncDB = useUserStore((state) => state.syncFirebase);
+  const coins = useUserStore((state)=> state.coins)
+
+  useEffect(()=>{
+    syncDB();
+  },[])
 
   return (
     <View style={{ flex: 1 }}>
