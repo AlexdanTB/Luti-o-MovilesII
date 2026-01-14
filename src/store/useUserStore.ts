@@ -1,6 +1,6 @@
 import { create } from 'zustand';
-import { auth, dbRealtime, storage } from '../configs/firebaseConfig';
-import { onValue, ref } from 'firebase/database';
+import { auth, dbRealtime} from '../configs/firebaseConfig';
+import { onValue, push, ref, set as setdb } from 'firebase/database';
 
 interface UserState {
   coins: number;
@@ -27,10 +27,12 @@ export const useUserStore = create<UserState>((set, get) => ({
     })
   },
 
-
-
-  addCoins: () => {
-    console.log("addcoins");
+  addCoins: async (coins) => {
+    const userUid = auth.currentUser?.uid;
+    const coinsTotal = get().coins + coins;
+    set({coins: coinsTotal})
+    const dbRef = ref(dbRealtime, `/users/${userUid}/coins`);
+    setdb(dbRef, coins)
   },
 
   updateScore: () => {
