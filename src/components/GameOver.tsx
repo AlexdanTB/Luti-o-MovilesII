@@ -26,7 +26,7 @@ export const GameOver = ({ onPress, score, bestScore }: Props) => {
             </View>
             <View style={{ alignItems: "center" }}>
                 <Text>Puntuación: {score}</Text>
-                <Text>Mejor puntaje: {score}</Text>
+                <Text>Mejor puntaje: {bestScore}</Text>
             </View>
             <View style={styles.vwc}>
                 <Image style={styles.coin}
