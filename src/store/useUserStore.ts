@@ -20,11 +20,13 @@ export const useUserStore = create<UserState>((set, get) => ({
     
     onValue(dbRef, (snapshot) => {
       const data = snapshot.val();
-      if (data) {
+      if (data) {       
         set({
           coins: data.coins || 0,
-          flappyHS: data.highScores?.flappyHS || 0
+          flappyHS: data.highScores.flappy || 0
         });
+        console.log('hs:'+get().flappyHS+ 'coins:'+get().coins);
+        
       }
     })
   },
@@ -44,10 +46,12 @@ export const useUserStore = create<UserState>((set, get) => ({
   updateScore: async (newScore) => {
     const userUID = auth.currentUser?.uid;
     const currentRecord = get().flappyHS;
-    console.log(currentRecord);
+    console.log('newScore: '+newScore+' currentRecord:'+currentRecord);
     
     if(newScore > currentRecord){
       set({flappyHS: newScore})
+      console.log('if: flappyHS: '+get().flappyHS);
+      
       if(userUID){
         const refUser = ref(dbRealtime, `/users/${userUID}/highScores/flappy`)
         const refScores = ref(dbRealtime, `/scores/flappy/${userUID}`)

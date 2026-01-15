@@ -14,6 +14,9 @@ const FlappyScreen = () => {
   const [engine, setEngine] = useState<any>(null); // Referencia al motor
   const [running, setRunning] = useState(true);
   const [score, setScore] = useState(0);
+  const updateScore = useUserStore.getState().updateScore;
+  const addCoins = useUserStore.getState().addCoins;
+  const highScore = useUserStore.getState().flappyHS
 
   // Función para reiniciar
   const resetGame = () => {
@@ -23,19 +26,17 @@ const FlappyScreen = () => {
     engine.swap(flappyEntities());
   };
 
-  // Obtenemos la función para añadir monedas de nuestro store
-  const addCoins = useUserStore((state) => state.addCoins);
 
   const onEvent = (e: any) => {
+
     switch (e.type) {
       case 'SCORE_UP':
         setScore(score + 1);
         break;
       case 'GAME_OVER':
         setRunning(false);
-        // Guardamos el progreso: 1 punto = 1 moneda (por ejemplo)
+        updateScore(e.score)
         addCoins(e.score);
-
         break;
     }
   };
@@ -43,21 +44,21 @@ const FlappyScreen = () => {
   return (
     <ImageBackground style={styles.container} source={require('../../assets/game/flbg0.png')}>
       <GameEngine
-      ref={(ref) => setEngine(ref)} // Guardamos la referencia del motor  
+        ref={(ref) => setEngine(ref)} // Guardamos la referencia del motor  
         systems={flappySystems}
         entities={flappyEntities()} // Importante llamar a la función para crear nuevas entidades
         running={running}
         onEvent={onEvent}
         style={styles.gameContainer}
       >
-        
+
         <Text style={styles.scoreText}>{score}</Text>
 
         {!running && (
           <View style={styles.gml}>
-            <GameOver score={score} onPress={()=> resetGame()} bestScore={score}/>
+            <GameOver score={score} onPress={() => resetGame()} bestScore={highScore} />
           </View>
-          
+
         )}
       </GameEngine>
     </ImageBackground>
@@ -80,8 +81,8 @@ const styles = StyleSheet.create({
     zIndex: 10,
   },
   gml: {
-    flex:1,
-    justifyContent: 'center', 
+    flex: 1,
+    justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: 'rgba(10, 4, 31, 0.5)',
   }
