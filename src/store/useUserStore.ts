@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { auth, dbRealtime} from '../configs/firebaseConfig';
+import { auth, dbRealtime } from '../configs/firebaseConfig';
 import { onValue, ref, set as setdb } from 'firebase/database';
 
 interface UserState {
@@ -17,16 +17,16 @@ export const useUserStore = create<UserState>((set, get) => ({
     const userUid = auth.currentUser?.uid;
     const dbRef = ref(dbRealtime, `/users/${userUid}`);
     console.log("sync", dbRef);
-    
+
     onValue(dbRef, (snapshot) => {
       const data = snapshot.val();
-      if (data) {       
+      if (data) {
         set({
-          coins: data.coins || 0,
-          flappyHS: data.highScores.flappy || 0
+          coins: data?.coins || 0,
+          flappyHS: data.highScores?.flappy || 0
         });
-        console.log('hs:'+get().flappyHS+ 'coins:'+get().coins);
-        
+        console.log('hs:' + get().flappyHS + 'coins:' + get().coins);
+
       }
     })
   },
@@ -34,31 +34,31 @@ export const useUserStore = create<UserState>((set, get) => ({
   addCoins: async (coins) => {
     const userUid = auth.currentUser?.uid;
     const coinsTotal = get().coins + coins;
-    set({coins: coinsTotal})
+    set({ coins: coinsTotal })
 
-    if(userUid){
+    if (userUid) {
       const dbRef = ref(dbRealtime, `/users/${userUid}/coins`);
       await setdb(dbRef, coinsTotal)
-    }  
-    
+    }
+
   },
 
   updateScore: async (newScore) => {
     const userUID = auth.currentUser?.uid;
     const currentRecord = get().flappyHS;
-    console.log('newScore: '+newScore+' currentRecord:'+currentRecord);
-    
-    if(newScore > currentRecord){
-      set({flappyHS: newScore})
-      console.log('if: flappyHS: '+get().flappyHS);
-      
-      if(userUID){
+    console.log('newScore: ' + newScore + ' currentRecord:' + currentRecord);
+
+    if (newScore > currentRecord) {
+      set({ flappyHS: newScore })
+      console.log('if: flappyHS: ' + get().flappyHS);
+
+      if (userUID) {
         const refUser = ref(dbRealtime, `/users/${userUID}/highScores/flappy`)
         const refScores = ref(dbRealtime, `/scores/flappy/${userUID}`)
         //Actualizar en el usuario
         await setdb(refUser, newScore)
         //Actualizar en la tabla de puntajes general
-        await setdb(refScores, {score: newScore, nick: auth.currentUser?.displayName})
+        await setdb(refScores, { score: newScore, nick: auth.currentUser?.displayName })
       }
     }
   }

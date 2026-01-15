@@ -1,20 +1,27 @@
 import React, { useEffect, useState } from 'react'
-import { Image, ImageBackground, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { FlatList, Image, ImageBackground, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { styles } from '../theme/appStyle'
 import { useFonts } from 'expo-font'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { GameIconButton } from '../components/GameIconButton'
-import { auth, storage } from '../configs/firebaseConfig'
+import { auth, dbRealtime, storage } from '../configs/firebaseConfig'
 import firebase, { signOut, updateProfile } from '@firebase/auth'
 import { UpdateUserComponent } from '../components/UpdateUserComponent'
 import { Avatar } from '@kolking/react-native-avatar'
 import { getDownloadURL, ref as refStorage, uploadBytes } from 'firebase/storage'
+import { onValue, ref } from 'firebase/database'
 
 
 
 interface User {
     nick: string,
     photo: string,
+}
+
+interface UserBestScore {
+    uid: string,
+    nick: string,
+    score: number
 }
 
 export const UserScreen = () => {
@@ -34,6 +41,9 @@ export const UserScreen = () => {
         photo: ""
     })
 
+    //Estado de los mejores puntajes
+    const [listBestScores, setlistBestScores] = useState<UserBestScore[]>([])
+
     useEffect(() => {
         const unsuscribe = auth.onAuthStateChanged((currentUser) => {
             if (currentUser) {
@@ -44,6 +54,7 @@ export const UserScreen = () => {
                 })
             }
         })
+        getBestScores();
         return unsuscribe;
     }, [])
 
@@ -89,6 +100,23 @@ export const UserScreen = () => {
 
     }
 
+    const getBestScores = async () => {
+        const dbRef = ref(dbRealtime, "scores/flappy")
+        await onValue(dbRef, (snapshot) => {
+            const data = snapshot.val();
+            const getKeys = Object.keys(data);
+            console.log('getKeys: ' + getKeys);
+            const listUsers: UserBestScore[] = [];
+            getKeys.forEach((key) => {
+                const value = { ...data[key], id: key }
+                listUsers.push(value);
+            })
+            setlistBestScores(listUsers)
+
+
+        })
+    }
+
 
     return (
         <>
@@ -111,7 +139,7 @@ export const UserScreen = () => {
                             <Text style={styles.coinnum}>{user.nick}</Text>
                         </TouchableOpacity>
                     </View>
-                    <View style={{ justifyContent: "center", alignItems: "center" }}>
+                    <View style={{ alignItems: "center", gap:10}}>
                         <View>
                             <Text style={styles.titles}>Información de la cuenta</Text>
                         </View>
@@ -127,8 +155,21 @@ export const UserScreen = () => {
                                     sizeIcon={25}
                                     onPress={handleSignOut} />
                             </View>
+
+
                         </View>
                         <Text style={styles.titles}>Puntuación</Text>
+                        <View style={styles.vw2}>
+                            <FlatList style={{ maxHeight: "65%" }}
+                                data={listBestScores.sort((a, b) => b.score - a.score)}
+                                renderItem={({ item, index }) => (
+                                    <View style={styles.ubs}>
+                                        <Text style={styles.tit3}>{index + 1}</Text>
+                                        <Text style={styles.tit3b}>{item.nick}</Text>
+                                        <Text style={styles.tit3b}>{item.score}</Text>
+                                    </View>
+                                )} />
+                        </View>
                     </View>
 
                 </ImageBackground>
