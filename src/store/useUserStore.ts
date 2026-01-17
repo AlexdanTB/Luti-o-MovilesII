@@ -3,16 +3,19 @@ import { auth, dbRealtime } from '../configs/firebaseConfig';
 import { onValue, ref, set as setdb } from 'firebase/database';
 
 interface UserState {
+  phone: string
   coins: number;
   addCoins: (amount: number) => void;
   flappyHS: number;
   syncFirebase: () => void;
   updateScore: (newScore: number) => void;
+  updatePhone: (phone: string) => void;
 }
 
 export const useUserStore = create<UserState>((set, get) => ({
   coins: 0,
   flappyHS: 0,
+  phone: "",
   syncFirebase: async () => {
     const userUid = auth.currentUser?.uid;
     const dbRef = ref(dbRealtime, `/users/${userUid}`);
@@ -23,7 +26,8 @@ export const useUserStore = create<UserState>((set, get) => ({
       if (data) {
         set({
           coins: data?.coins || 0,
-          flappyHS: data.highScores?.flappy || 0
+          flappyHS: data.highScores?.flappy || 0,
+          phone: data.phone?.flappy || ""
         });
         console.log('hs:' + get().flappyHS + 'coins:' + get().coins);
 
@@ -61,5 +65,10 @@ export const useUserStore = create<UserState>((set, get) => ({
         await setdb(refScores, { score: newScore, nick: auth.currentUser?.displayName })
       }
     }
+  },
+  updatePhone: async(phone: string)=>{
+    const userUID = auth.currentUser?.uid;
+    const dbRef = ref(dbRealtime, `/users/${userUID}/phone`);
+    setdb(dbRef, {phone: phone})
   }
 }))

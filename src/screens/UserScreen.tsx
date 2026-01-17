@@ -5,17 +5,19 @@ import { useFonts } from 'expo-font'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { GameIconButton } from '../components/GameIconButton'
 import { auth, dbRealtime, storage } from '../configs/firebaseConfig'
-import firebase, { signOut, updateProfile } from '@firebase/auth'
+import firebase, { signOut, updatePhoneNumber, updateProfile } from '@firebase/auth'
 import { UpdateUserComponent } from '../components/UpdateUserComponent'
 import { Avatar } from '@kolking/react-native-avatar'
 import { getDownloadURL, ref as refStorage, uploadBytes } from 'firebase/storage'
-import { onValue, ref } from 'firebase/database'
+import { onValue, ref, set as setDB} from 'firebase/database'
+import { useUserStore } from '../store/useUserStore'
 
 
 
 interface User {
     nick: string,
     photo: string,
+    phone: string
 }
 
 interface UserBestScore {
@@ -26,6 +28,7 @@ interface UserBestScore {
 
 export const UserScreen = () => {
 
+    const updateScore = useUserStore.getState().updateScore;
     const navigation = useNavigation();
     const [loaded, error] = useFonts({
         'MouseMemoirs': require('../../assets/fonts/MouseMemoirs-Regular.ttf'),
@@ -38,7 +41,8 @@ export const UserScreen = () => {
     //useState para trabajr con los datos de usuario
     const [user, setuser] = useState<User>({
         nick: "",
-        photo: ""
+        photo: "",
+        phone: ""
     })
 
     //Estado de los mejores puntajes
@@ -50,7 +54,8 @@ export const UserScreen = () => {
                 setUserAuth(currentUser);
                 setuser({
                     nick: currentUser?.displayName ?? "",
-                    photo: currentUser?.photoURL ?? ""
+                    photo: currentUser?.photoURL ?? "",
+                    phone: currentUser?.phoneNumber ?? ""
                 })
             }
         })
@@ -95,9 +100,8 @@ export const UserScreen = () => {
             displayName: userNew.nick,
             photoURL: photoURL
         })
-        console.log('Actulizado Firebase:');
-        setshowModalUser(false)
-
+        const dbRef = ref(dbRealtime, `/users/${userAuth?.uid}/phone`);
+        await setDB(dbRef, userNew.phone)
     }
 
     const getBestScores = async () => {
@@ -139,7 +143,7 @@ export const UserScreen = () => {
                             <Text style={styles.coinnum}>{user.nick}</Text>
                         </TouchableOpacity>
                     </View>
-                    <View style={{ alignItems: "center", gap:10}}>
+                    <View style={{ alignItems: "center", gap: 10 }}>
                         <View>
                             <Text style={styles.titles}>Información de la cuenta</Text>
                         </View>

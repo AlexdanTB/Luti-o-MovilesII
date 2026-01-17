@@ -1,5 +1,5 @@
 import { CommonActions, useNavigation } from '@react-navigation/native';
-import { createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
+import { createUserWithEmailAndPassword, updatePhoneNumber, updateProfile } from 'firebase/auth';
 import React, { useState } from 'react'
 import { Image, ImageBackground, Text, TextInput, View } from 'react-native'
 import { auth } from '../configs/firebaseConfig';
@@ -12,7 +12,8 @@ export interface FormRegister {
     email: string;
     password: string;
     nick: string;
-    age: number | string;
+    age: number | string,
+    phone: string
 }
 
 
@@ -25,7 +26,8 @@ export const RegisterScreen = () => {
         email: "",
         password: "",
         nick: "",
-        age: ""
+        age: "",
+        phone:""
     });
 
     //Hook para actualizar el estado del formulario
@@ -48,7 +50,8 @@ export const RegisterScreen = () => {
                 email: "",
                 password: "",
                 nick: "",
-                age: ""
+                age: "",
+                phone:""
             });
             navigation.goBack();
 
@@ -85,7 +88,12 @@ export const RegisterScreen = () => {
                             value={formRegister.age.toString()}
                             keyboardType='numeric' />
                     </View>
-
+                    <Text style={styles.subt}>Edad</Text>
+                        <TextInput style={[styles.txtInput, {width:75}]}
+                            placeholder='Ingresa tu número de teléfono'
+                            onChangeText={(value) => handleInputChange("age", value)}
+                            value={formRegister.age.toString()}
+                            keyboardType='numeric' />
 
                 </View>
 

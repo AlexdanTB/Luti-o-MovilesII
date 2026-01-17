@@ -6,9 +6,11 @@ import { GameIconButton } from './GameIconButton'
 import { GameButton } from './GameButton'
 import * as ImagePicker from 'expo-image-picker'
 
+
 interface User {
     nick: string,
     photo: string,
+    phone: string
 }
 
 interface Props {
@@ -28,20 +30,20 @@ export const UpdateUserComponent = ({ visible, hideModal, user, onUpdate }: Prop
     }
 
     //Función para abrir cámara y tomar foto
-    const takePhoto = async()=>{
-        const {status} = await ImagePicker.requestCameraPermissionsAsync();
-        if (status !== 'granted'){
+    const takePhoto = async () => {
+        const { status } = await ImagePicker.requestCameraPermissionsAsync();
+        if (status !== 'granted') {
             alert('Se requieren permisos para usar la cámara');
             return;
         }
 
         let result = await ImagePicker.launchCameraAsync({
             allowsEditing: true,
-            aspect:[1,1],
-            quality:0.5
+            aspect: [1, 1],
+            quality: 0.5
         })
-        if(!result.canceled){
-            setformEdit({...formEdit, "photo": result.assets[0].uri})
+        if (!result.canceled) {
+            setformEdit({ ...formEdit, "photo": result.assets[0].uri })
         }
     }
 
@@ -85,7 +87,14 @@ export const UpdateUserComponent = ({ visible, hideModal, user, onUpdate }: Prop
                     <TextInput style={styles.txtInput}
                         value={formEdit.nick}
                         onChangeText={(value) => handleInputChange("nick", value)} />
+                    <Text>Cambiar número de teléfono</Text>
+                    <TextInput style={[styles.txtInput, { width: 150}]}
+                        placeholder='Ingresa tu número de teléfono'
+                        onChangeText={(value) => handleInputChange("phone", value)}
+                        value={formEdit.phone}
+                        keyboardType='numeric' />
                     <GameButton txt='Actualizar' onPress={handleUpdate} />
+                    
                 </View>
 
             </View>
